@@ -5,18 +5,20 @@
 /* ---------- Mobile menu ---------- */
 const navMenu = document.getElementById('nav-menu');
 const navToggle = document.getElementById('nav-toggle');
-const navClose = document.getElementById('nav-close');
-
-if (navToggle) {
-  navToggle.addEventListener('click', () => navMenu.classList.add('show'));
+function setMenu(open) {
+  navMenu.classList.toggle('show', open);
+  navToggle.setAttribute('aria-expanded', String(open));
 }
-if (navClose) {
-  navClose.addEventListener('click', () => navMenu.classList.remove('show'));
-}
-
-// Close menu when a nav link is clicked
-document.querySelectorAll('.nav__link').forEach((link) => {
-  link.addEventListener('click', () => navMenu.classList.remove('show'));
+navToggle.addEventListener('click', () => setMenu(!navMenu.classList.contains('show')));
+navMenu.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
+  if (navMenu.classList.contains('show')) navToggle.focus();
+  setMenu(false);
+}));
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && navMenu.classList.contains('show')) {
+    setMenu(false);
+    navToggle.focus();
+  }
 });
 
 /* ---------- Header background on scroll ---------- */
@@ -41,45 +43,14 @@ window.addEventListener('scroll', () => {
     if (scrollY >= top && scrollY < bottom) {
       navLinks.forEach((l) => l.classList.remove('active'));
       const active = document.querySelector(`.nav__link[href="#${id}"]`);
-      if (active) active.classList.add('active');
+      navLinks.forEach((link) => link.removeAttribute('aria-current'));
+      if (active) {
+        active.classList.add('active');
+        active.setAttribute('aria-current', 'location');
+      }
     }
   });
 });
-
-/* ---------- Typing effect ---------- */
-const roles = [
-  'Software Engineer',
-  'Java Backend Developer',
-  'Embedded Systems Enthusiast',
-  'RC Hobbyist',
-];
-const typedEl = document.getElementById('typed');
-
-if (typedEl) {
-  let roleIndex = 0;
-  let charIndex = 0;
-  let deleting = false;
-
-  function type() {
-    const current = roles[roleIndex];
-    charIndex += deleting ? -1 : 1;
-    typedEl.textContent = current.substring(0, charIndex);
-
-    let delay = deleting ? 40 : 90;
-
-    if (!deleting && charIndex === current.length) {
-      delay = 1800; // pause at the end of a word
-      deleting = true;
-    } else if (deleting && charIndex === 0) {
-      deleting = false;
-      roleIndex = (roleIndex + 1) % roles.length;
-      delay = 400;
-    }
-
-    setTimeout(type, delay);
-  }
-  type();
-}
 
 /* ---------- Scroll reveal ---------- */
 const revealEls = document.querySelectorAll(

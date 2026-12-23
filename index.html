@@ -14,59 +14,57 @@
 </head>
 <body>
 
-  <!-- ===== NAVBAR ===== -->
   <header class="header" id="header">
-    <nav class="nav container">
-      <a href="#home" class="nav__logo">Mayukh<span>.</span></a>
-
+    <nav class="nav container" aria-label="Main navigation">
+      <a href="#home" class="nav__logo"><span class="brand-mark" aria-hidden="true">MB</span> Mayukh Bhattacharya</a>
       <div class="nav__menu" id="nav-menu">
         <ul class="nav__list">
-          <li><a href="#home" class="nav__link active">Home</a></li>
+          <li><a href="#projects" class="nav__link">Work</a></li>
           <li><a href="#about" class="nav__link">About</a></li>
-          <li><a href="#skills" class="nav__link">Skills</a></li>
           <li><a href="#experience" class="nav__link">Experience</a></li>
-          <li><a href="#projects" class="nav__link">Projects</a></li>
+          <li><a href="#skills" class="nav__link">Skills</a></li>
           <li><a href="#contact" class="nav__link">Contact</a></li>
         </ul>
-        <div class="nav__close" id="nav-close"><i class="bx bx-x"></i></div>
       </div>
-
-      <div class="nav__toggle" id="nav-toggle"><i class="bx bx-menu"></i></div>
+      <a href="#contact" class="nav-cta">Get in touch <span aria-hidden="true">↗</span></a>
+      <button class="nav__toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle navigation">☰</button>
     </nav>
   </header>
 
-  <!-- ===== HOME ===== -->
-  <section class="home" id="home">
+  <main id="main">
+  <section class="home" id="home" aria-labelledby="hero-title">
     <div class="home__container container grid">
       <div class="home__data">
-        <span class="home__greeting">Hello, I'm</span>
-        <h1 class="home__title">Mayukh<br />Bhattacharya</h1>
-        <div class="home__profession">
-          <span class="home__typed" id="typed"></span><span class="home__cursor">|</span>
-        </div>
-        <p class="home__description">
-          Software Engineer at <strong>CGI</strong> with 3+ years building enterprise
-          Java microservices and REST APIs — plus an electronics &amp; embedded systems
-          background.
-        </p>
+        <p class="home__greeting"><span aria-hidden="true">✳</span> Introduction</p>
+        <h1 class="home__title" id="hero-title">I build <em>reliable</em><br /> backend systems.</h1>
+        <p class="home__description">I’m Mayukh, a software engineer at CGI in Bangalore. I build Java microservices, REST APIs, and batch workflows for enterprise applications.</p>
+        <ul class="hero-tags" aria-label="Core technologies">
+          <li>Java</li><li>Spring Boot</li><li>Microservices</li><li>REST APIs</li>
+        </ul>
+        <dl class="hero-stats">
+          <div><dt>Years of experience</dt><dd>3+</dd></div>
+          <div><dt>CGI Bronze Award</dt><dd>2025</dd></div>
+        </dl>
         <div class="home__buttons">
-          <a href="#projects" class="button button--primary">View Projects <i class="bx bx-down-arrow-alt"></i></a>
-          <a href="https://drive.google.com/uc?export=download&id=18RAv09Y3BQAxQsEuGAsbGDTZ7uUYkCws" class="button button--ghost" target="_blank" rel="noopener">Download Resume</a>
+          <a href="#contact" class="button button--primary">Get in touch <span aria-hidden="true">↗</span></a>
+          <a href="#projects" class="button button--ghost">View my work <span aria-hidden="true">↓</span></a>
         </div>
+      </div>
+      <aside class="profile-panel" aria-label="Mayukh’s profile">
+        <div class="profile-panel__role"><span aria-hidden="true">✳</span> Software Engineer at CGI</div>
+        <div class="profile-panel__portrait"><img src="img/profile-pic%20(5).png" width="500" height="500" alt="Mayukh Bhattacharya" /></div>
+        <a class="profile-panel__email" href="mailto:mayukh1978@gmail.com">mayukh1978@gmail.com</a>
+        <p class="profile-panel__location">Based in Bangalore, India</p>
         <div class="home__social">
-          <a href="https://www.linkedin.com/in/mayukh-bhattacharya-8a29921b1/" class="home__social-link" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bx bxl-linkedin"></i></a>
-          <a href="https://github.com/Mayukh1808" class="home__social-link" target="_blank" rel="noopener" aria-label="GitHub"><i class="bx bxl-github"></i></a>
-          <a href="https://www.instagram.com/mayukh_1808/" class="home__social-link" target="_blank" rel="noopener" aria-label="Instagram"><i class="bx bxl-instagram"></i></a>
-          <a href="https://www.facebook.com/mayukhbhatt.1808/" class="home__social-link" target="_blank" rel="noopener" aria-label="Facebook"><i class="bx bxl-facebook"></i></a>
+          <a href="https://github.com/Mayukh1808" class="home__social-link" target="_blank" rel="noopener" aria-label="GitHub"><i class="bx bxl-github" aria-hidden="true"></i></a>
+          <a href="https://www.linkedin.com/in/mayukh-bhattacharya-8a29921b1/" class="home__social-link" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bx bxl-linkedin" aria-hidden="true"></i></a>
         </div>
-      </div>
-
-      <div class="home__img">
-        <div class="home__img-glow"></div>
-        <img src="img/profile-pic%20(5).png" alt="Mayukh Bhattacharya" />
-      </div>
+        <a href="https://drive.google.com/uc?export=download&amp;id=18RAv09Y3BQAxQsEuGAsbGDTZ7uUYkCws" class="profile-panel__resume" target="_blank" rel="noopener">Download my resume <span aria-hidden="true">↗</span></a>
+      </aside>
     </div>
-    <a href="#about" class="home__scroll" aria-label="Scroll down"><i class="bx bx-mouse"></i><span>Scroll down</span><i class="bx bx-chevron-down"></i></a>
+    <div class="tech-strip"><ul class="container" aria-label="Technology stack">
+      <li>Java</li><li>Spring Boot</li><li>Spring Batch</li><li>Oracle SQL</li><li>MySQL</li><li>JUnit</li><li>Mockito</li><li>Jenkins</li>
+    </ul></div>
   </section>
 
   <!-- ===== ABOUT ===== -->
@@ -382,6 +380,8 @@
       </div>
     </div>
   </section>
+
+  </main>
 
   <!-- ===== FOOTER ===== -->
   <footer class="footer">
