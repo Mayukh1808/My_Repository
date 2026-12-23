@@ -434,7 +434,32 @@
           </svg>
           <div><p class="photo-darkroom__label">// CONTACT SHEET</p><h3>No frames published yet</h3><p>This is where I’ll share my photography.</p></div>
         </div>
-        <div class="photo-grid" id="photo-grid" aria-label="Photography gallery"></div>
+        <div class="photo-grid" id="photo-grid" aria-label="Photography gallery">
+          <a class="photo-frame" href="img/photography/dear-kochi.webp" data-photo-frame data-photo-source="https://www.instagram.com/mayukh_1808/p/DhIWMCMmDQl/">
+            <img src="img/photography/dear-kochi.webp" width="516" height="640" loading="lazy" decoding="async" alt="Warm orange facade and pale doors in Kochi" />
+            <span class="photo-frame__caption"><span class="photo-frame__number" aria-hidden="true">01</span> Dear Kochi</span>
+          </a>
+          <a class="photo-frame" href="img/photography/moods-of-darjeeling.webp" data-photo-frame data-photo-source="https://www.instagram.com/mayukh_1808/p/DfuQAxtGFKX/">
+            <img src="img/photography/moods-of-darjeeling.webp" width="480" height="640" loading="lazy" decoding="async" alt="Darjeeling streets and rail scenes arranged in a travel collage" />
+            <span class="photo-frame__caption"><span class="photo-frame__number" aria-hidden="true">02</span> Moods of Darjeeling</span>
+          </a>
+          <a class="photo-frame" href="img/photography/sandakphu.webp" data-photo-frame data-photo-source="https://www.instagram.com/mayukh_1808/p/DfExK1fEp2H/">
+            <img src="img/photography/sandakphu.webp" width="640" height="640" loading="lazy" decoding="async" alt="Sunlit mountain peaks above layered blue ridges" />
+            <span class="photo-frame__caption"><span class="photo-frame__number" aria-hidden="true">03</span> Khangchendzonga from Sandakphu</span>
+          </a>
+          <a class="photo-frame" href="img/photography/bengaluru.webp" data-photo-frame data-photo-source="https://www.instagram.com/mayukh_1808/p/DaQYQzukgWC/">
+            <img src="img/photography/bengaluru.webp" width="480" height="640" loading="lazy" decoding="async" alt="Black-and-white photograph of a domed building in Bengaluru under a cloudy sky" />
+            <span class="photo-frame__caption"><span class="photo-frame__number" aria-hidden="true">04</span> Bengaluru in monochrome</span>
+          </a>
+          <a class="photo-frame" href="img/photography/kolkata-rickshaw.webp" data-photo-frame data-photo-source="https://www.instagram.com/mayukh_1808/p/CxDvFYhR7XN/">
+            <img src="img/photography/kolkata-rickshaw.webp" width="640" height="640" loading="lazy" decoding="async" alt="A rickshaw under an umbrella on a Kolkata street" />
+            <span class="photo-frame__caption"><span class="photo-frame__number" aria-hidden="true">05</span> Kolkata rickshaw</span>
+          </a>
+          <a class="photo-frame" href="img/photography/lava-diaries.webp" data-photo-frame data-photo-source="https://www.instagram.com/mayukh_1808/p/CwiULbthdxg/">
+            <img src="img/photography/lava-diaries.webp" width="640" height="640" loading="lazy" decoding="async" alt="Prayer flags and tall trees in a misty forest in Lava" />
+            <span class="photo-frame__caption"><span class="photo-frame__number" aria-hidden="true">06</span> Lava diaries</span>
+          </a>
+        </div>
       </div>
     </div>
     <dialog class="photo-viewer" id="photo-viewer" aria-labelledby="photo-caption">
@@ -444,6 +469,7 @@
       </div>
       <div class="photo-viewer__body">
         <figure><img id="photo-large" alt="" /><figcaption id="photo-caption" aria-live="polite"></figcaption></figure>
+        <a class="photo-viewer__source" id="photo-source" target="_blank" rel="noopener" hidden>Original Instagram post ↗</a>
         <div class="photo-viewer__controls">
           <button type="button" class="photo-viewer__button" data-photo-prev>← Previous</button>
           <button type="button" class="photo-viewer__button" data-photo-next>Next →</button>

@@ -497,6 +497,7 @@ const photoViewer = document.getElementById('photo-viewer');
 const photoImage = document.getElementById('photo-large');
 const photoCaption = document.getElementById('photo-caption');
 const photoIndex = document.getElementById('photo-index');
+const photoSource = document.getElementById('photo-source');
 const photoClose = photoViewer.querySelector('[data-photo-close]');
 const photoPrev = photoViewer.querySelector('[data-photo-prev]');
 const photoNext = photoViewer.querySelector('[data-photo-next]');
@@ -512,6 +513,10 @@ function showPhoto(index) {
   photoImage.alt = thumb.alt;
   photoCaption.textContent = frame.querySelector('.photo-frame__caption')?.textContent.trim() || thumb.alt;
   photoIndex.textContent = `Frame ${photoPosition + 1} / ${photoFrames.length}`;
+  const source = frame.dataset.photoSource;
+  photoSource.hidden = !source;
+  if (source) photoSource.href = source;
+  else photoSource.removeAttribute('href');
   photoPrev.disabled = photoNext.disabled = photoFrames.length < 2;
 }
 

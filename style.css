@@ -959,3 +959,9 @@ body {
 .photo-viewer__button:not(:disabled):hover { color: var(--accent-2); border-color: var(--accent); }
 .photo-viewer__button:disabled { opacity: .65; }
 @media (max-width: 420px) { .photo-darkroom__empty { grid-template-columns: 1fr; } }
+.photo-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.photo-frame img { object-fit: contain; background: #100b08; }
+.photo-frame__number { color: var(--accent); margin-right: .25rem; }
+.photo-viewer__source:not([hidden]) { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent-2); text-decoration: underline; font-size: .78rem; }
+@media (max-width: 760px) { .photo-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 355px) { .photo-grid { grid-template-columns: minmax(0,1fr); } }
