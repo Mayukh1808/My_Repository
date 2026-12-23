@@ -240,7 +240,21 @@ reducedMotion.addEventListener('change', () => {
 terminalButtons.forEach((button) => button.addEventListener('click', () => runPortfolioCommand(button)));
 terminalPanel.hidden = false;
 finishTerminal();
-decodeHeadline();
+
+/* Replay the headline only on a fresh return to view. */
+if ('IntersectionObserver' in window) {
+  let headlineInView = false;
+  const headlineObserver = new IntersectionObserver(([entry]) => {
+    const isVisible = entry.isIntersecting && entry.intersectionRatio >= .15;
+    if (isVisible === headlineInView) return;
+    headlineInView = isVisible;
+    if (isVisible) decodeHeadline();
+    else revealHeadline();
+  }, { rootMargin: '-68px 0px 0px', threshold: .15 });
+  headlineObserver.observe(document.getElementById('hero-title'));
+} else {
+  decodeHeadline();
+}
 /* ---------- Pointer-reactive portrait and replayable scan ---------- */
 const portraitCard = document.querySelector('.profile-panel');
 const portraitBeam = portraitCard.querySelector('.portrait-beam');

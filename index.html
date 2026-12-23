@@ -3,6 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>
+    // A refresh starts at Home, but opening a shared section link still works.
+    if (performance.getEntriesByType('navigation')[0]?.type === 'reload') {
+      const originalRestoration = history.scrollRestoration;
+      history.scrollRestoration = 'manual';
+      if (location.hash) {
+        const homeUrl = new URL(location.href);
+        homeUrl.hash = '';
+        history.replaceState(history.state, '', homeUrl);
+      }
+      window.addEventListener('pageshow', () => {
+        window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+        // Keep restoration off until the browser finishes its history traversal.
+        requestAnimationFrame(() => {
+          window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+          history.scrollRestoration = originalRestoration;
+        });
+      }, { once: true });
+    }
+  </script>
   <title>Mayukh Bhattacharya — Software Engineer</title>
   <meta name="description" content="Portfolio of Mayukh Bhattacharya — Software Engineer at CGI building Java microservices, with an embedded systems & electronics background." />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>" />
