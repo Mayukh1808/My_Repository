@@ -81,9 +81,30 @@
         <a href="https://drive.google.com/uc?export=download&amp;id=18RAv09Y3BQAxQsEuGAsbGDTZ7uUYkCws" class="profile-panel__resume" target="_blank" rel="noopener">Download my resume <span aria-hidden="true">↗</span></a>
       </aside>
     </div>
-    <div class="tech-strip"><ul class="container" aria-label="Technology stack">
-      <li>Java</li><li>Spring Boot</li><li>Spring Batch</li><li>Oracle SQL</li><li>MySQL</li><li>JUnit</li><li>Mockito</li><li>Jenkins</li>
-    </ul></div>
+    <section class="workflow-trace" aria-labelledby="trace-title">
+      <div class="terminal-window__bar" aria-hidden="true"><span class="terminal-window__dots">● ● ●</span> transaction.trace</div>
+      <div class="workflow-trace__body">
+        <div>
+          <p class="workflow-trace__command" aria-hidden="true">› trace --fund-accounting</p>
+          <h2 id="trace-title">Trace a transaction</h2>
+          <p class="workflow-trace__intro">Explore three parts of the fund accounting workflow I worked on.</p>
+        </div>
+        <div class="workflow-trace__steps">
+          <details name="transaction-trace" open>
+            <summary><span aria-hidden="true">01</span> Validate</summary>
+            <p>Check business rules before a transaction goes through, reducing manual verification.</p>
+          </details>
+          <details name="transaction-trace">
+            <summary><span aria-hidden="true">02</span> Process</summary>
+            <p>Use form-based workflows to manage net asset value (NAV) and distributions.</p>
+          </details>
+          <details name="transaction-trace">
+            <summary><span aria-hidden="true">03</span> Flag exceptions</summary>
+            <p>Detect and report unusual or incorrect entries so they can be reviewed.</p>
+          </details>
+        </div>
+      </div>
+    </section>
   </section>
 
   <!-- ===== ABOUT ===== -->
