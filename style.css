@@ -575,6 +575,11 @@ img { max-width: 100%; display: block; }
 .contact__input::placeholder { color: #8a7d6d; }
 .contact__textarea { resize: vertical; }
 .contact__button { justify-self: start; }
+.contact__button:disabled { opacity: .65; transform: none; box-shadow: none; }
+.contact__status:empty { display: none; }
+.contact__status { font-size: .82rem; color: var(--muted); }
+.contact__status[data-state="success"] { color: #c4e6a8; }
+.contact__status[data-state="error"] { color: #ffb4a8; }
 
 /* ---------- Footer ---------- */
 .footer {

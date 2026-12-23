@@ -630,14 +630,18 @@
           </div>
         </div>
 
-        <form class="contact__form" id="contact-form">
+        <form class="contact__form" id="contact-form" action="https://api.web3forms.com/submit" method="post">
+          <input type="hidden" name="access_key" value="88ca7fe0-85ba-4fbf-a645-5345e90269de" />
+          <input type="hidden" name="from_name" value="Mayukh’s Portfolio" />
+          <input type="checkbox" name="botcheck" hidden tabindex="-1" autocomplete="off" />
           <div class="contact__row">
-            <input type="text" name="name" class="contact__input" placeholder="Your Name" required />
-            <input type="email" name="email" class="contact__input" placeholder="Your Email" required />
+            <input type="text" name="name" class="contact__input" placeholder="Your Name" aria-label="Your name" autocomplete="name" maxlength="150" required />
+            <input type="email" name="email" class="contact__input" placeholder="Your Email" aria-label="Your email" autocomplete="email" maxlength="254" required />
           </div>
-          <input type="text" name="subject" class="contact__input" placeholder="Subject" />
-          <textarea name="message" class="contact__input contact__textarea" placeholder="Your message..." rows="5" required></textarea>
-          <button type="submit" class="button button--primary contact__button">Send Message <i class="bx bx-send"></i></button>
+          <input type="text" name="subject" class="contact__input" placeholder="Subject" aria-label="Subject (optional)" maxlength="180" />
+          <textarea name="message" class="contact__input contact__textarea" placeholder="Your message..." aria-label="Your message" rows="5" maxlength="5000" required></textarea>
+          <button type="submit" class="button button--primary contact__button"><span>Send Message</span> <i class="bx bx-send" aria-hidden="true"></i></button>
+          <p id="contact-status" class="contact__status" role="status" aria-atomic="true"></p>
         </form>
       </div>
     </div>

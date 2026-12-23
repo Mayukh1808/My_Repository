@@ -88,25 +88,56 @@ const barsObserver = new IntersectionObserver(
 );
 skillBars.forEach((bar) => barsObserver.observe(bar));
 
-/* ---------- Contact form (mailto) ---------- */
+/* ---------- Contact form (Web3Forms) ---------- */
 const contactForm = document.getElementById('contact-form');
+const contactStatus = document.getElementById('contact-status');
+const contactButton = contactForm.querySelector('[type="submit"]');
+const contactLabel = contactButton.querySelector('span');
 
-if (contactForm) {
-  contactForm.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const name = contactForm.name.value.trim();
-    const email = contactForm.email.value.trim();
-    const subject = contactForm.subject.value.trim() || 'Portfolio inquiry';
-    const message = contactForm.message.value.trim();
-
-    const body = `Hi Mayukh,\n\n${message}\n\n— ${name}\n${email}`;
-    const mailto = `mailto:mayukh1978@gmail.com?subject=${encodeURIComponent(
-      subject
-    )}&body=${encodeURIComponent(body)}`;
-
-    window.location.href = mailto;
-  });
+function setContactStatus(message, state) {
+  contactStatus.textContent = message;
+  contactStatus.dataset.state = state;
 }
+
+contactForm.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  if (contactButton.disabled) return;
+
+  const formData = new FormData(contactForm);
+  for (const field of ['name', 'message']) {
+    const value = formData.get(field).trim();
+    if (!value) {
+      setContactStatus(`Please enter your ${field}.`, 'error');
+      contactForm.elements.namedItem(field).focus();
+      return;
+    }
+    formData.set(field, value);
+  }
+  formData.set('subject', formData.get('subject').trim() || 'Portfolio inquiry');
+  contactButton.disabled = true;
+  contactLabel.textContent = 'Sending…';
+  setContactStatus('Sending your message…', 'pending');
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 15000);
+  try {
+    const response = await fetch(contactForm.action, {
+      method: 'POST',
+      headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+      body: JSON.stringify(Object.fromEntries(formData)),
+      signal: controller.signal,
+    });
+    const result = await response.json();
+    if (!response.ok || result.success !== true) throw new Error('Submission not accepted');
+    contactForm.reset();
+    setContactStatus('Message sent. Thanks for reaching out!', 'success');
+  } catch {
+    setContactStatus('Couldn’t confirm delivery. Try again or use the email link beside the form.', 'error');
+  } finally {
+    clearTimeout(timeout);
+    contactButton.disabled = false;
+    contactLabel.textContent = 'Send Message';
+  }
+});
 /* ---------- Project filtering ---------- */
 const projectFilters = document.getElementById('project-filters');
 const projectStatus = document.getElementById('project-status');
