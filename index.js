@@ -48,10 +48,10 @@ window.addEventListener('scroll', () => {
 
 /* ---------- Typing effect ---------- */
 const roles = [
-  'Embedded Software Developer',
+  'Software Engineer',
+  'Java Backend Developer',
+  'Embedded Systems Enthusiast',
   'RC Hobbyist',
-  'Data Engineer Intern',
-  'Electronics Enthusiast',
 ];
 const typedEl = document.getElementById('typed');
 

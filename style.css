@@ -521,6 +521,36 @@ img { max-width: 100%; display: block; }
   color: var(--accent-2);
 }
 
+/* Featured (enterprise) project card */
+.project-card--featured {
+  grid-column: 1 / -1;
+  border-color: rgba(34, 211, 238, 0.4);
+  background: linear-gradient(135deg, rgba(34, 211, 238, 0.08), rgba(129, 140, 248, 0.08)), var(--card);
+}
+.project-card--featured .project-card__body { padding: 2rem; }
+.project-card__featured-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.8rem;
+}
+.project-card__featured-tag i { font-size: 0.9rem; }
+
+/* Timeline highlight (award) */
+.timeline__highlight {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.8rem;
+  color: #fbbf24 !important;
+  font-weight: 500;
+}
+
 /* ---------- Contact ---------- */
 .contact__container {
   grid-template-columns: 1fr;
