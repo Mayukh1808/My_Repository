@@ -112,19 +112,41 @@ const projectFilters = document.getElementById('project-filters');
 const projectStatus = document.getElementById('project-status');
 const projectCards = [...document.querySelectorAll('#project-grid [data-category]')];
 const filterButtons = [...projectFilters.querySelectorAll('button[data-filter]')];
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const projectAnimations = new Map();
 
-function filterProjects(selected) {
+function cancelProjectAnimations() {
+  projectAnimations.forEach((animation) => animation.cancel());
+  projectAnimations.clear();
+}
+reducedMotion.addEventListener('change', cancelProjectAnimations);
+
+function filterProjects(selected, animate = false) {
   const filter = selected.dataset.filter;
   let visibleCount = 0;
+  cancelProjectAnimations();
   filterButtons.forEach((button) => button.setAttribute('aria-pressed', String(button === selected)));
   projectCards.forEach((card) => {
     card.hidden = filter !== 'all' && card.dataset.category !== filter;
-    if (!card.hidden) visibleCount += 1;
+    if (card.hidden) return;
+    const position = visibleCount++;
+    if (animate && !reducedMotion.matches && typeof card.animate === 'function') {
+      card.classList.add('visible');
+      observer.unobserve(card);
+      const animation = card.animate(
+        [{ opacity: .25, translate: '0 9px' }, { opacity: 1, translate: '0 0' }],
+        { duration: 260, delay: position * 30, easing: 'ease-out', fill: 'backwards' }
+      );
+      projectAnimations.set(card, animation);
+      animation.onfinish = () => projectAnimations.delete(card);
+    }
   });
   const category = filter === 'all' ? '' : `${selected.textContent.toLowerCase()} `;
   projectStatus.textContent = `Showing ${visibleCount} ${category}${visibleCount === 1 ? 'project' : 'projects'}`;
 }
 
-filterButtons.forEach((button) => button.addEventListener('click', () => filterProjects(button)));
+filterButtons.forEach((button) => button.addEventListener('click', () => {
+  if (button.getAttribute('aria-pressed') !== 'true') filterProjects(button, true);
+}));
 projectFilters.hidden = false;
 filterProjects(filterButtons[0]);

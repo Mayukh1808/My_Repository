@@ -640,7 +640,23 @@ img { max-width: 100%; display: block; }
   .profile-panel { max-width: none; }
   .contact__form, .contact__info { min-width: 0; }
 }
+@media (prefers-reduced-motion: no-preference) {
+  .home__data > *, .profile-panel {
+    animation: intro-rise .52s cubic-bezier(.2,.7,.3,1) var(--intro-delay, 0ms) both;
+  }
+  .home__title { --intro-delay: 55ms; }
+  .home__description { --intro-delay: 110ms; }
+  .hero-tags { --intro-delay: 150ms; }
+  .hero-stats, .profile-panel { --intro-delay: 190ms; }
+  .home__buttons { --intro-delay: 230ms; }
+  .home__data:focus-within > *, .profile-panel:focus-within { animation: none; }
+  @keyframes intro-rise {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; }
 }
