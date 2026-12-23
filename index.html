@@ -98,7 +98,21 @@
             <button type="button" data-portrait-entry="off-duty" aria-pressed="true" aria-controls="portrait-off-duty portrait-home-base">Off-duty</button>
             <button type="button" data-portrait-entry="home-base" aria-pressed="false" aria-controls="portrait-off-duty portrait-home-base">Home base</button>
           </div>
-          <p class="portrait-file__entry" id="portrait-off-duty" data-entry="off-duty">I build RC aircraft and tinker with electronics.</p>
+          <div class="portrait-file__entry" id="portrait-off-duty" data-entry="off-duty">
+            <p data-entry-summary>Off-duty, I photograph street scenes and mountain landscapes. I also build RC aircraft and tinker with electronics.</p>
+            <div class="pocket-roll" id="pocket-roll" role="group" aria-labelledby="pocket-roll-title" hidden>
+              <p class="pocket-roll__label" id="pocket-roll-title">// POCKET DARKROOM</p>
+              <figure>
+                <img id="pocket-photo" alt="" loading="lazy" decoding="async" />
+                <figcaption id="pocket-caption" aria-live="polite"></figcaption>
+              </figure>
+              <div class="pocket-roll__controls">
+                <button type="button" id="pocket-prev" aria-label="Previous photo">←</button>
+                <a id="pocket-open" href="#photography">Open roll ↗</a>
+                <button type="button" id="pocket-next" aria-label="Next photo">→</button>
+              </div>
+            </div>
+          </div>
           <p class="portrait-file__entry" id="portrait-home-base" data-entry="home-base" hidden>Based in Bangalore, India. Originally from Alipurduar, West Bengal.</p>
         </div>
         <a class="profile-panel__email" href="mailto:mayukh1978@gmail.com">mayukh1978@gmail.com</a>

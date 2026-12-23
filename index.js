@@ -364,7 +364,7 @@ portraitEntryButtons.forEach((button) => button.addEventListener('click', () => 
   portraitEntryButtons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
   portraitEntries.forEach((entry) => {
     entry.hidden = entry.dataset.entry !== selected;
-    if (!entry.hidden) portraitStatus.textContent = entry.textContent;
+    if (!entry.hidden) portraitStatus.textContent = (entry.querySelector('[data-entry-summary]') || entry).textContent;
   });
 }));
 portraitBeam.addEventListener('animationend', (event) => {
@@ -525,17 +525,15 @@ function showPhoto(index) {
   photoPrev.disabled = photoNext.disabled = photoFrames.length < 2;
 }
 
-photoGrid.addEventListener('click', (event) => {
-  const frame = event.target.closest('a[data-photo-frame]');
-  if (!frame || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || typeof photoViewer.showModal !== 'function') return;
+function openPhotoRoll(frame, opener = frame) {
+  if (!frame || typeof photoViewer.showModal !== 'function') return false;
   const series = frame.closest('[data-photo-series]');
-  if (!series) return;
+  if (!series) return false;
   const frames = [...series.querySelectorAll('a[data-photo-frame][href]')];
   const index = frames.indexOf(frame);
-  if (index < 0) return;
-  event.preventDefault();
+  if (index < 0) return false;
   photoFrames = frames;
-  photoOpener = frame;
+  photoOpener = opener;
   photoFilmstrip.replaceChildren(...frames.map((_, number) => {
     const button = document.createElement('button');
     button.type = 'button';
@@ -549,6 +547,16 @@ photoGrid.addEventListener('click', (event) => {
   showPhoto(index);
   photoViewer.showModal();
   photoClose.focus();
+  return true;
+}
+
+function isModifiedPhotoClick(event) {
+  return event.ctrlKey || event.metaKey || event.shiftKey || event.altKey;
+}
+
+photoGrid.addEventListener('click', (event) => {
+  if (isModifiedPhotoClick(event)) return;
+  if (openPhotoRoll(event.target.closest('a[data-photo-frame]'))) event.preventDefault();
 });
 photoPrev.addEventListener('click', () => showPhoto(photoPosition - 1));
 photoNext.addEventListener('click', () => showPhoto(photoPosition + 1));
@@ -559,3 +567,38 @@ photoViewer.addEventListener('keydown', (event) => {
   event.preventDefault();
   showPhoto(photoPosition + (event.key === 'ArrowLeft' ? -1 : 1));
 });
+/* ---------- Off-duty pocket darkroom ---------- */
+const pocketRoll = document.getElementById('pocket-roll');
+const pocketImage = document.getElementById('pocket-photo');
+const pocketCaption = document.getElementById('pocket-caption');
+const pocketOpen = document.getElementById('pocket-open');
+const pocketCovers = ['sandakphu', 'dear-kochi', 'lava-diaries'].map((slug) => {
+  const heading = document.getElementById(`roll-${slug}`);
+  const cover = heading?.closest('[data-photo-series]')?.querySelector('.photo-roll__cover');
+  return cover ? { heading, cover } : null;
+}).filter(Boolean);
+let pocketPosition = 0;
+
+function showPocketPhoto(index) {
+  pocketPosition = (index + pocketCovers.length) % pocketCovers.length;
+  const { heading, cover } = pocketCovers[pocketPosition];
+  const image = cover.querySelector('img');
+  pocketImage.src = image.getAttribute('src');
+  pocketImage.alt = image.alt;
+  pocketCaption.textContent = `${pocketPosition + 1}/${pocketCovers.length} · ${heading.textContent}`;
+  pocketOpen.href = `#${heading.id}`;
+}
+
+if (pocketCovers.length) {
+  showPocketPhoto(0);
+  pocketRoll.hidden = false;
+  const pocketPrev = document.getElementById('pocket-prev');
+  const pocketNext = document.getElementById('pocket-next');
+  pocketPrev.disabled = pocketNext.disabled = pocketCovers.length < 2;
+  pocketPrev.addEventListener('click', () => showPocketPhoto(pocketPosition - 1));
+  pocketNext.addEventListener('click', () => showPocketPhoto(pocketPosition + 1));
+  pocketOpen.addEventListener('click', (event) => {
+    if (isModifiedPhotoClick(event)) return;
+    if (openPhotoRoll(pocketCovers[pocketPosition].cover, pocketOpen)) event.preventDefault();
+  });
+}
