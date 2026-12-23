@@ -498,6 +498,7 @@ const photoImage = document.getElementById('photo-large');
 const photoCaption = document.getElementById('photo-caption');
 const photoIndex = document.getElementById('photo-index');
 const photoSource = document.getElementById('photo-source');
+const photoFilmstrip = document.getElementById('photo-filmstrip');
 const photoClose = photoViewer.querySelector('[data-photo-close]');
 const photoPrev = photoViewer.querySelector('[data-photo-prev]');
 const photoNext = photoViewer.querySelector('[data-photo-next]');
@@ -511,9 +512,13 @@ function showPhoto(index) {
   const thumb = frame.querySelector('img');
   photoImage.src = frame.href;
   photoImage.alt = thumb.alt;
-  photoCaption.textContent = frame.querySelector('.photo-frame__caption')?.textContent.trim() || thumb.alt;
+  photoCaption.textContent = frame.dataset.photoCaption || thumb.alt;
   photoIndex.textContent = `Frame ${photoPosition + 1} / ${photoFrames.length}`;
-  const source = frame.dataset.photoSource;
+  [...photoFilmstrip.children].forEach((button, index) => {
+    if (index === photoPosition) button.setAttribute('aria-current', 'true');
+    else button.removeAttribute('aria-current');
+  });
+  const source = frame.closest('[data-photo-series]')?.dataset.photoSource;
   photoSource.hidden = !source;
   if (source) photoSource.href = source;
   else photoSource.removeAttribute('href');
@@ -523,12 +528,24 @@ function showPhoto(index) {
 photoGrid.addEventListener('click', (event) => {
   const frame = event.target.closest('a[data-photo-frame]');
   if (!frame || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || typeof photoViewer.showModal !== 'function') return;
-  const frames = [...photoGrid.querySelectorAll('a[data-photo-frame]')].filter((item) => item.querySelector('img'));
+  const series = frame.closest('[data-photo-series]');
+  if (!series) return;
+  const frames = [...series.querySelectorAll('a[data-photo-frame]')].filter((item) => item.querySelector('img'));
   const index = frames.indexOf(frame);
   if (index < 0) return;
   event.preventDefault();
   photoFrames = frames;
   photoOpener = frame;
+  photoFilmstrip.replaceChildren(...frames.map((_, number) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'photo-viewer__button';
+    button.textContent = String(number + 1).padStart(2, '0');
+    button.setAttribute('aria-label', `Frame ${number + 1}`);
+    button.addEventListener('click', () => showPhoto(number));
+    return button;
+  }));
+  photoFilmstrip.hidden = frames.length < 2;
   showPhoto(index);
   photoViewer.showModal();
   photoClose.focus();
