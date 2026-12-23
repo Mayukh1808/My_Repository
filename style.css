@@ -827,3 +827,10 @@ body {
   .about__stat { min-width: 0; }
   .about__stat-label { overflow-wrap: anywhere; }
 }
+/* ---------- Desktop console cursors ---------- */
+@media (hover: hover) and (pointer: fine) and (forced-colors: none) {
+  body { cursor: url("img/cursor-terminal.svg") 3 3, auto; }
+  body :is(a[href], button):not(:disabled):not([hidden]) { cursor: url("img/cursor-select.svg") 16 16, pointer; }
+  body :is(input, textarea, [contenteditable="true"]) { cursor: text; }
+  body :is(button, input, textarea):disabled:not([hidden]) { cursor: not-allowed; }
+}
