@@ -662,8 +662,8 @@ img { max-width: 100%; display: block; }
 }
 
 /* ---------- Hero terminal ---------- */
-.hero-decode { position: relative; white-space: nowrap; }
-.hero-decode > [aria-hidden] { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.hero-decode { position: relative; display: inline-block; white-space: nowrap; }
+.hero-decode > [aria-hidden] { position: absolute; inset: 0; overflow: hidden; pointer-events: none; color: #ffd2a4; }
 .hero-decode.is-decoding > :first-child { opacity: 0; }
 .hero-terminal { margin-top: 1.2rem; max-width: 33rem; min-width: 0; border: 1px solid #ffad7460; border-radius: .7rem; background: #17110f; overflow: hidden; color: #fff2e8; font: .83rem/1.45 ui-monospace, SFMono-Regular, Consolas, monospace; }
 .hero-terminal__bar { padding: .48rem .8rem; background: #30231e; color: #e9cdb9; }

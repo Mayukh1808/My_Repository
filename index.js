@@ -162,8 +162,10 @@ const terminalResponses = {
   stack: 'Java / Spring Boot / Spring Batch / Oracle SQL / MySQL',
   work: 'Fund accounting systems / REST APIs / batch workflows',
 };
-const decodeOverlay = document.getElementById('hero-decode');
-const decodeWord = decodeOverlay.previousElementSibling.textContent;
+const decodeParts = [...document.querySelectorAll('#hero-title .hero-decode > [aria-hidden]')].map((overlay) => ({
+  overlay,
+  letters: [...overlay.previousElementSibling.textContent],
+}));
 const decodeAlphabet = '01#%+?';
 let decodeFrame = 0;
 let terminalFrame = 0;
@@ -171,20 +173,32 @@ let terminalText = terminalResponses.whoami;
 
 function revealHeadline() {
   cancelAnimationFrame(decodeFrame);
-  decodeOverlay.textContent = '';
-  decodeOverlay.parentElement.classList.remove('is-decoding');
+  decodeParts.forEach(({ overlay }) => {
+    overlay.textContent = '';
+    overlay.parentElement.classList.remove('is-decoding');
+  });
 }
 
 function decodeHeadline() {
-  if (reducedMotion.matches) return;
-  const start = performance.now();
+  if (reducedMotion.matches || !decodeParts.length) return;
+  let start;
+  const total = decodeParts.reduce((sum, { letters }) => sum + letters.length, 0);
   let lastStep = -1;
   function update(now) {
-    const step = Math.floor((now - start) / 70);
-    if (step >= decodeWord.length) return revealHeadline();
+    start ??= now;
+    const step = Math.floor((now - start) / 42);
+    if (step >= total) return revealHeadline();
     if (step !== lastStep) {
-      decodeOverlay.textContent = [...decodeWord].map((letter, index) => index < step ? letter : decodeAlphabet[(step + index * 5) % decodeAlphabet.length]).join('');
-      decodeOverlay.parentElement.classList.add('is-decoding');
+      let offset = 0;
+      decodeParts.forEach(({ overlay, letters }) => {
+        const pending = step < offset + letters.length;
+        overlay.textContent = pending ? letters.map((letter, index) => {
+          const position = index + offset;
+          return position < step || letter === '.' ? letter : decodeAlphabet[(step + position * 5) % decodeAlphabet.length];
+        }).join('') : '';
+        overlay.parentElement.classList.toggle('is-decoding', pending);
+        offset += letters.length;
+      });
       lastStep = step;
     }
     decodeFrame = requestAnimationFrame(update);
