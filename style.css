@@ -968,15 +968,15 @@ body {
 /* ---------- Editorial film-roll cards ---------- */
 .photo-rolls__index { color: var(--accent-2); font-size: .76rem; letter-spacing: .09em; text-transform: uppercase; margin: .2rem 0 .65rem; }
 .photo-rolls__index span { color: var(--border); margin-inline: .2rem; }
-.photo-grid { grid-template-columns: repeat(4,minmax(0,1fr)); gap: clamp(.65rem, 1.65vw, 1rem); align-items: start; }
-.photo-roll { min-width: 0; border: 1px solid var(--border); border-radius: .55rem; background: #211710; }
+.photo-grid { grid-template-columns: repeat(4,minmax(0,1fr)); gap: clamp(.65rem, 1.65vw, 1rem); align-items: stretch; }
+.photo-roll { display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--border); border-radius: .55rem; background: #211710; }
 .photo-roll:nth-child(-n+2) { grid-column: span 2; }
 .photo-roll__edge {
   display: flex; justify-content: space-between; gap: .35rem; flex-wrap: wrap;
   padding: .55rem .65rem .72rem; color: var(--accent-2); font-size: .65rem; letter-spacing: .04em;
   text-transform: uppercase; background: radial-gradient(ellipse,#573625 36%,transparent 43%) left bottom/13px 6px repeat-x;
 }
-.photo-roll__cover { position: relative; display: grid; place-items: center; margin: .22rem .38rem 0; aspect-ratio: 5 / 6; background: #110c09; }
+.photo-roll__cover { flex: none; position: relative; display: grid; place-items: center; margin: .22rem .38rem 0; aspect-ratio: 5 / 6; background: #110c09; }
 .photo-roll:nth-child(-n+2) .photo-roll__cover { aspect-ratio: 4 / 3; }
 .photo-roll__cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 .photo-roll__cover-label {
@@ -984,7 +984,7 @@ body {
   background: #1b100df3; border: 1px solid var(--border); border-radius: .24rem; color: #ffe5d1; font-size: .67rem;
 }
 .photo-roll__cover:is(:hover,:focus-visible) .photo-roll__cover-label { background: var(--accent); color: var(--ink); }
-.photo-roll__footer { padding: .65rem; }
+.photo-roll__footer { flex: 1; padding: .65rem; }
 .photo-darkroom .photo-roll__footer h3 { margin: 0 0 .24rem; font-size: clamp(.9rem, 2vw, 1.3rem); line-height: 1.25; }
 .photo-roll__footer p { color: var(--muted); font-size: .74rem; }
 .photo-roll__sheet { border-top: 1px solid var(--border); }
