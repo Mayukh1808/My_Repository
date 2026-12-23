@@ -511,8 +511,8 @@ function showPhoto(index) {
   const frame = photoFrames[photoPosition];
   const thumb = frame.querySelector('img');
   photoImage.src = frame.href;
-  photoImage.alt = thumb.alt;
-  photoCaption.textContent = frame.dataset.photoCaption || thumb.alt;
+  photoImage.alt = thumb?.alt || frame.dataset.photoAlt || '';
+  photoCaption.textContent = frame.dataset.photoCaption || photoImage.alt;
   photoIndex.textContent = `Frame ${photoPosition + 1} / ${photoFrames.length}`;
   [...photoFilmstrip.children].forEach((button, index) => {
     if (index === photoPosition) button.setAttribute('aria-current', 'true');
@@ -530,7 +530,7 @@ photoGrid.addEventListener('click', (event) => {
   if (!frame || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || typeof photoViewer.showModal !== 'function') return;
   const series = frame.closest('[data-photo-series]');
   if (!series) return;
-  const frames = [...series.querySelectorAll('a[data-photo-frame]')].filter((item) => item.querySelector('img'));
+  const frames = [...series.querySelectorAll('a[data-photo-frame][href]')];
   const index = frames.indexOf(frame);
   if (index < 0) return;
   event.preventDefault();
