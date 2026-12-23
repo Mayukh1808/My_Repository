@@ -286,3 +286,58 @@ portraitButton.addEventListener('click', () => {
   portraitBeam.classList.add('is-replaying');
 });
 portraitButton.hidden = false;
+/* ---------- Signal Lock: a four-symbol memory game ---------- */
+const signalGame = document.querySelector('.signal-lock');
+const signalAction = signalGame.querySelector('#signal-action');
+const signalStatus = signalGame.querySelector('#signal-status');
+const signalCells = [...signalGame.querySelectorAll('#signal-readout span')];
+const signalPads = [...signalGame.querySelectorAll('[data-signal]')];
+const signalNames = ['Up', 'Block', 'Gem', 'Dot'];
+const signalGlyphs = ['▲', '■', '◆', '●'];
+let signalPattern = [];
+let signalInputs = [];
+let signalRound = 'idle';
+
+function renderSignalRound(round, message) {
+  signalRound = round;
+  signalGame.dataset.round = round;
+  signalPads.forEach((pad) => { pad.disabled = round !== 'guess'; });
+  signalAction.textContent = { idle: 'Show pattern ↗', preview: 'Ready · hide pattern', guess: 'Show pattern again', won: 'Play again ↗', missed: 'Retry ↗' }[round];
+  signalCells.forEach((cell, i) => {
+    const symbol = (round === 'preview' ? signalPattern : signalInputs)[i];
+    cell.textContent = symbol === undefined ? '·' : signalGlyphs[symbol];
+    cell.toggleAttribute('data-hit', round === 'guess' && i === signalInputs.length - 1);
+  });
+  signalStatus.textContent = message;
+}
+
+signalAction.addEventListener('click', () => {
+  if (signalRound === 'preview') {
+    signalInputs = [];
+    renderSignalRound('guess', 'Pattern hidden. Repeat the four signals.');
+    signalPads[0].focus({ preventScroll: true });
+    return;
+  }
+  if (signalRound === 'idle' || signalRound === 'won') {
+    signalPattern = signalCells.map(() => Math.floor(Math.random() * signalPads.length));
+  }
+  signalInputs = [];
+  renderSignalRound('preview', `Pattern: ${signalPattern.map((symbol) => signalNames[symbol]).join(', ')}.`);
+});
+
+signalPads.forEach((pad, index) => pad.addEventListener('click', () => {
+  if (signalRound !== 'guess') return;
+  if (index !== signalPattern[signalInputs.length]) {
+    renderSignalRound('missed', 'Signal mismatch. Retry to see the same pattern.');
+    signalAction.focus({ preventScroll: true });
+    return;
+  }
+  signalInputs.push(index);
+  if (signalInputs.length === signalPattern.length) {
+    renderSignalRound('won', 'Signal locked. You got all four!');
+    signalAction.focus({ preventScroll: true });
+  } else {
+    renderSignalRound('guess', `${signalInputs.length} of ${signalPattern.length} signals matched.`);
+  }
+}));
+signalGame.hidden = false;

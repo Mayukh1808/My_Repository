@@ -81,27 +81,26 @@
         <a href="https://drive.google.com/uc?export=download&amp;id=18RAv09Y3BQAxQsEuGAsbGDTZ7uUYkCws" class="profile-panel__resume" target="_blank" rel="noopener">Download my resume <span aria-hidden="true">↗</span></a>
       </aside>
     </div>
-    <section class="workflow-trace" aria-labelledby="trace-title">
-      <div class="terminal-window__bar" aria-hidden="true"><span class="terminal-window__dots">● ● ●</span> transaction.trace</div>
-      <div class="workflow-trace__body">
-        <div>
-          <p class="workflow-trace__command" aria-hidden="true">› trace --fund-accounting</p>
-          <h2 id="trace-title">Trace a transaction</h2>
-          <p class="workflow-trace__intro">Explore three parts of the fund accounting workflow I worked on.</p>
+    <section class="signal-lock" aria-labelledby="signal-title" hidden>
+      <div class="terminal-window__bar" aria-hidden="true"><span class="terminal-window__dots">● ● ●</span> signal-lock.exe</div>
+      <div class="signal-lock__body">
+        <div class="signal-lock__intro">
+          <p class="signal-lock__eyebrow">// MINI-GAME</p>
+          <h2 id="signal-title">Signal Lock</h2>
+          <p>Memorize four signals, then tap them back in order. No timer.</p>
+          <button type="button" class="signal-lock__action" id="signal-action">Show pattern <span aria-hidden="true">↗</span></button>
         </div>
-        <div class="workflow-trace__steps">
-          <details name="transaction-trace" open>
-            <summary><span aria-hidden="true">01</span> Validate</summary>
-            <p>Check business rules before a transaction goes through, reducing manual verification.</p>
-          </details>
-          <details name="transaction-trace">
-            <summary><span aria-hidden="true">02</span> Process</summary>
-            <p>Use form-based workflows to manage net asset value (NAV) and distributions.</p>
-          </details>
-          <details name="transaction-trace">
-            <summary><span aria-hidden="true">03</span> Flag exceptions</summary>
-            <p>Detect and report unusual or incorrect entries so they can be reviewed.</p>
-          </details>
+        <div class="signal-lock__console">
+          <p class="signal-lock__readout" id="signal-readout" aria-hidden="true">
+            <span>·</span><span>·</span><span>·</span><span>·</span>
+          </p>
+          <div class="signal-lock__pads" role="group" aria-label="Signal buttons">
+            <button type="button" data-signal="0" disabled><span aria-hidden="true">▲</span> Up</button>
+            <button type="button" data-signal="1" disabled><span aria-hidden="true">■</span> Block</button>
+            <button type="button" data-signal="2" disabled><span aria-hidden="true">◆</span> Gem</button>
+            <button type="button" data-signal="3" disabled><span aria-hidden="true">●</span> Dot</button>
+          </div>
+          <p class="signal-lock__status" id="signal-status" role="status">Ready. Press Show pattern to play.</p>
         </div>
       </div>
     </section>
