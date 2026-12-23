@@ -70,8 +70,17 @@
           <img src="img/profile-mayukh.webp" width="1000" height="800" alt="Mayukh Bhattacharya outdoors with mountains in the background" />
           <span class="portrait-beam" aria-hidden="true"></span>
         </div>
-        <button class="portrait-scan-button" type="button" hidden><span aria-hidden="true">⌖</span> Scan photo</button>
+        <button class="portrait-scan-button" type="button" aria-controls="portrait-file" aria-expanded="false" hidden><span aria-hidden="true">⌖</span> <span class="portrait-scan-label">Scan photo</span></button>
         <p class="portrait-scan-status sr-only" role="status"></p>
+        <div class="portrait-file" id="portrait-file" aria-labelledby="portrait-file-title" role="region" hidden>
+          <h2 id="portrait-file-title"><span aria-hidden="true">[✓]</span> Profile unlocked</h2>
+          <div class="portrait-file__controls" role="group" aria-label="Profile entries">
+            <button type="button" data-portrait-entry="off-duty" aria-pressed="true" aria-controls="portrait-off-duty portrait-home-base">Off-duty</button>
+            <button type="button" data-portrait-entry="home-base" aria-pressed="false" aria-controls="portrait-off-duty portrait-home-base">Home base</button>
+          </div>
+          <p class="portrait-file__entry" id="portrait-off-duty" data-entry="off-duty">I build RC aircraft and tinker with electronics.</p>
+          <p class="portrait-file__entry" id="portrait-home-base" data-entry="home-base" hidden>Based in Bangalore, India. Originally from Alipurduar, West Bengal.</p>
+        </div>
         <a class="profile-panel__email" href="mailto:mayukh1978@gmail.com">mayukh1978@gmail.com</a>
         <p class="profile-panel__location">Based in Bangalore, India</p>
         <div class="home__social">

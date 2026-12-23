@@ -276,14 +276,51 @@ portraitCard.addEventListener('pointerleave', resetPortrait);
 portraitCard.addEventListener('pointercancel', resetPortrait);
 portraitPointer.addEventListener('change', resetPortrait);
 reducedMotion.addEventListener('change', resetPortrait);
-portraitButton.addEventListener('click', () => {
+const portraitFile = portraitCard.querySelector('#portrait-file');
+const portraitLabel = portraitCard.querySelector('.portrait-scan-label');
+const portraitEntryButtons = [...portraitFile.querySelectorAll('[data-portrait-entry]')];
+const portraitEntries = [...portraitFile.querySelectorAll('[data-entry]')];
+let portraitScanTimer;
+let portraitIsScanning = false;
+
+function unlockPortrait() {
+  if (!portraitIsScanning) return;
+  portraitIsScanning = false;
+  clearTimeout(portraitScanTimer);
   portraitCard.classList.add('is-scanned');
-  portraitStatus.textContent = reducedMotion.matches ? 'Portrait highlighted.' : 'Portrait scan replayed.';
-  if (reducedMotion.matches) return;
+  portraitFile.hidden = false;
+  portraitButton.setAttribute('aria-expanded', 'true');
+  portraitButton.removeAttribute('aria-busy');
+  portraitLabel.textContent = 'Scan again';
+  portraitStatus.textContent = 'Profile unlocked. Choose Off-duty or Home base.';
+}
+
+portraitEntryButtons.forEach((button) => button.addEventListener('click', () => {
+  const selected = button.dataset.portraitEntry;
+  portraitEntryButtons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+  portraitEntries.forEach((entry) => {
+    entry.hidden = entry.dataset.entry !== selected;
+    if (!entry.hidden) portraitStatus.textContent = entry.textContent;
+  });
+}));
+portraitBeam.addEventListener('animationend', (event) => {
+  if (event.animationName === 'portrait-scan' && portraitBeam.classList.contains('is-replaying')) unlockPortrait();
+});
+reducedMotion.addEventListener('change', () => {
+  if (reducedMotion.matches) unlockPortrait();
+});
+portraitButton.addEventListener('click', () => {
+  clearTimeout(portraitScanTimer);
+  portraitIsScanning = true;
+  if (reducedMotion.matches) return unlockPortrait();
+  portraitButton.setAttribute('aria-busy', 'true');
+  portraitLabel.textContent = 'Scanning…';
+  portraitStatus.textContent = 'Scanning portrait.';
   portraitBeam.classList.add('is-resetting');
   void portraitBeam.offsetWidth; // Commit the reset so rapid taps restart the sweep.
   portraitBeam.classList.remove('is-resetting');
   portraitBeam.classList.add('is-replaying');
+  portraitScanTimer = setTimeout(unlockPortrait, 1100);
 });
 portraitButton.hidden = false;
 /* ---------- Glitch Hunt arcade ---------- */

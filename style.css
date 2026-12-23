@@ -867,3 +867,21 @@ body {
   body :is(input, textarea, [contenteditable="true"]) { cursor: text; }
   body :is(button, input, textarea):disabled:not([hidden]) { cursor: not-allowed; }
 }
+/* ---------- Portrait scan result ---------- */
+.portrait-file {
+  margin-top: .5rem; padding: .62rem; border: 1px solid var(--border);
+  border-radius: .45rem; text-align: left; background: #21150e;
+}
+.portrait-file h2 { color: var(--accent-2); font: 700 .8rem/1.4 var(--body-font); }
+.portrait-file__controls { display: flex; flex-wrap: wrap; gap: .25rem; margin-top: .4rem; }
+.portrait-file__controls button {
+  min-height: 44px; padding: .25rem .45rem; border: 1px solid var(--border); border-radius: .25rem;
+  background: var(--card); color: var(--text); font: 600 .69rem var(--body-font);
+}
+.portrait-file__controls button:hover { border-color: var(--accent-2); }
+.portrait-file__controls button[aria-pressed="true"] { color: var(--ink); background: var(--accent); }
+.portrait-file__entry { margin-top: .4rem; color: var(--muted); font-size: .73rem; line-height: 1.45; }
+@media (prefers-reduced-motion: no-preference) {
+  .portrait-file:not([hidden]) { animation: portrait-file-open .25s ease-out both; }
+  @keyframes portrait-file-open { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+}
