@@ -52,7 +52,7 @@
       </div>
       <aside class="profile-panel" aria-label="Mayukh’s profile">
         <div class="profile-panel__role"><span aria-hidden="true">✳</span> Software Engineer at CGI</div>
-        <div class="profile-panel__portrait"><img src="img/profile-pic%20(5).png" width="500" height="500" alt="Mayukh Bhattacharya" /></div>
+        <div class="profile-panel__portrait"><img src="img/profile-mayukh.webp" width="1000" height="800" alt="Mayukh Bhattacharya outdoors with mountains in the background" /></div>
         <a class="profile-panel__email" href="mailto:mayukh1978@gmail.com">mayukh1978@gmail.com</a>
         <p class="profile-panel__location">Based in Bangalore, India</p>
         <div class="home__social">
@@ -75,7 +75,7 @@
 
       <div class="about__container grid">
         <div class="about__img">
-          <img src="img/1.JPG" alt="Mayukh" />
+          <img src="img/about-mayukh.webp" width="960" height="1010" loading="lazy" alt="Mayukh taking a photo outdoors" />
         </div>
         <div class="about__data">
           <p class="about__description">
@@ -259,8 +259,15 @@
       <span class="section__subtitle">Things I've built</span>
       <h2 class="section__title">Projects</h2>
 
-      <div class="projects__container grid">
-        <article class="project-card project-card--featured">
+      <div class="project-filters" id="project-filters" role="group" aria-label="Filter projects" hidden>
+        <button type="button" data-filter="all" aria-controls="project-grid" aria-pressed="true">All</button>
+        <button type="button" data-filter="enterprise" aria-controls="project-grid" aria-pressed="false">Enterprise</button>
+        <button type="button" data-filter="web" aria-controls="project-grid" aria-pressed="false">Web</button>
+        <button type="button" data-filter="hardware" aria-controls="project-grid" aria-pressed="false">Hardware</button>
+      </div>
+      <p class="project-status" id="project-status" role="status"></p>
+      <div class="projects__container grid" id="project-grid">
+        <article class="project-card project-card--featured" data-category="enterprise">
           <div class="project-card__body">
             <span class="project-card__featured-tag"><i class="bx bxs-star"></i> Featured · Enterprise</span>
             <h3 class="project-card__title">Fund Accounting Application</h3>
@@ -276,7 +283,7 @@
           </div>
         </article>
 
-        <article class="project-card">
+        <article class="project-card" data-category="hardware">
           <div class="project-card__img">
             <img src="img/9855.jpg" alt="F450 quadcopter" />
           </div>
@@ -289,7 +296,7 @@
           </div>
         </article>
 
-        <article class="project-card">
+        <article class="project-card" data-category="web">
           <a class="project-card__link" href="https://github.com/Mayukh1808/Covid-19-Tracker" target="_blank" rel="noopener">
             <div class="project-card__img">
               <img src="img/3670269.jpg" alt="Covid-19 Tracker" />
@@ -304,7 +311,7 @@
           </a>
         </article>
 
-        <article class="project-card">
+        <article class="project-card" data-category="web">
           <a class="project-card__link" href="https://github.com/Mayukh1808/RailIndia-Enquiry" target="_blank" rel="noopener">
             <div class="project-card__img">
               <img src="img/1743.jpg" alt="RailIndia Enquiry" />
@@ -319,7 +326,7 @@
           </a>
         </article>
 
-        <article class="project-card">
+        <article class="project-card" data-category="hardware">
           <a class="project-card__link" href="https://github.com/Mayukh1808/A-automatic-table-lamp" target="_blank" rel="noopener">
             <div class="project-card__img">
               <img src="img/7.jpg" alt="Automatic table lamp" />

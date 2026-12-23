@@ -107,3 +107,24 @@ if (contactForm) {
     window.location.href = mailto;
   });
 }
+/* ---------- Project filtering ---------- */
+const projectFilters = document.getElementById('project-filters');
+const projectStatus = document.getElementById('project-status');
+const projectCards = [...document.querySelectorAll('#project-grid [data-category]')];
+const filterButtons = [...projectFilters.querySelectorAll('button[data-filter]')];
+
+function filterProjects(selected) {
+  const filter = selected.dataset.filter;
+  let visibleCount = 0;
+  filterButtons.forEach((button) => button.setAttribute('aria-pressed', String(button === selected)));
+  projectCards.forEach((card) => {
+    card.hidden = filter !== 'all' && card.dataset.category !== filter;
+    if (!card.hidden) visibleCount += 1;
+  });
+  const category = filter === 'all' ? '' : `${selected.textContent.toLowerCase()} `;
+  projectStatus.textContent = `Showing ${visibleCount} ${category}${visibleCount === 1 ? 'project' : 'projects'}`;
+}
+
+filterButtons.forEach((button) => button.addEventListener('click', () => filterProjects(button)));
+projectFilters.hidden = false;
+filterProjects(filterButtons[0]);

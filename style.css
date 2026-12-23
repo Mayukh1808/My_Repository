@@ -204,7 +204,7 @@ img { max-width: 100%; display: block; }
 .profile-panel__role { padding: .2rem .3rem .6rem; font-size: .72rem; font-weight: 600; }
 .profile-panel__role span { color: #ff9b55; margin-right: .3rem; }
 .profile-panel__portrait { border-radius: .65rem; overflow: hidden; aspect-ratio: 1.25; background: #bd4a11; }
-.profile-panel__portrait img { width: 100%; height: 100%; object-fit: cover; object-position: center 38%; filter: sepia(.65) saturate(.9); }
+.profile-panel__portrait img { width: 100%; height: 100%; object-fit: cover; }
 .profile-panel__email { display: inline-block; margin-top: .75rem; font-weight: 600; font-size: .85rem; overflow-wrap: anywhere; }
 .profile-panel__location { font-size: .73rem; color: #c9b5a8; }
 .home__social { justify-content: center; margin: .4rem 0; }
@@ -391,6 +391,18 @@ img { max-width: 100%; display: block; }
 .timeline__text { color: var(--muted); font-size: var(--small-size); }
 
 /* ---------- Projects ---------- */
+.project-filters:not([hidden]) { display: flex; flex-wrap: wrap; gap: .5rem; }
+.project-filters button {
+  border: 1px solid #ffad7460; border-radius: 999px; color: var(--text); background: var(--card);
+  min-height: 44px; padding: .45rem 1rem; font: 600 .85rem var(--body-font); cursor: pointer;
+}
+.project-filters button:hover { border-color: var(--accent-2); }
+.project-filters button[aria-pressed="true"] { background: var(--accent-2); color: var(--ink); }
+.project-status:not(:empty) { color: var(--muted); font-size: .85rem; margin: .7rem 0 1rem; }
+.project-card[hidden] { display: none; }
+.project-card:focus-within { border-color: var(--accent-2); }
+.project-card__link:focus-visible { outline-offset: -4px; }
+
 .projects__container {
   grid-template-columns: 1fr;
   gap: 2rem;
