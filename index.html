@@ -124,30 +124,35 @@
         <a href="https://drive.google.com/uc?export=download&amp;id=18RAv09Y3BQAxQsEuGAsbGDTZ7uUYkCws" class="profile-panel__resume" target="_blank" rel="noopener">Download my resume <span aria-hidden="true">↗</span></a>
       </aside>
     </div>
-    <section class="glitch-arcade" aria-labelledby="arcade-title" hidden>
-      <div class="terminal-window__bar" aria-hidden="true"><span class="terminal-window__dots">● ● ●</span> glitch-hunt.exe</div>
-      <div class="glitch-arcade__body">
-        <div>
-          <p class="glitch-arcade__eyebrow">// TERMINAL ARCADE</p>
-          <h2 id="arcade-title">Glitch Hunt</h2>
-          <p class="glitch-arcade__intro">Catch 10 rogue pixels. Each hit makes the glitch jump to a new tile. Tap the grid or press 1–6 while playing.</p>
-          <div class="glitch-arcade__actions">
-            <button type="button" data-arcade-mode="timed">15s challenge ↗</button>
-            <button type="button" data-arcade-mode="practice">Practice · no timer</button>
-          </div>
+    <section class="terminal-game" aria-labelledby="arcade-title" hidden>
+      <div class="terminal-window__bar" aria-hidden="true"><span class="terminal-window__dots">● ● ●</span> darkroom.quest</div>
+      <div class="terminal-game__body">
+        <div class="terminal-game__brief">
+          <p class="terminal-game__label">// TERMINAL ARCADE</p>
+          <h2 id="arcade-title">Hack the Terminal</h2>
+          <p>Find a hidden file, solve the fictional passphrase, and unlock a note from my darkroom.</p>
+          <ol class="terminal-game__steps" aria-label="Puzzle progress">
+            <li data-step="files">Find the hidden file</li>
+            <li data-step="clue">Read the clue</li>
+            <li data-step="unlock">Unlock the note</li>
+          </ol>
+          <p class="terminal-game__note">Just a game. Don’t enter a real password.</p>
         </div>
-        <div class="glitch-arcade__console">
-          <div class="glitch-arcade__hud"><span>Hits <strong id="arcade-score">0 / 10</strong></span><span>Time <strong id="arcade-time">—</strong></span></div>
-          <progress id="arcade-clock" value="15" max="15" aria-label="Seconds remaining" hidden></progress>
-          <div class="glitch-arcade__grid" role="group" aria-label="Glitch Hunt tiles">
-            <button type="button" class="glitch-tile" data-tile="0" aria-label="Tile 1" disabled><span aria-hidden="true">01</span></button>
-            <button type="button" class="glitch-tile" data-tile="1" aria-label="Tile 2" disabled><span aria-hidden="true">02</span></button>
-            <button type="button" class="glitch-tile" data-tile="2" aria-label="Tile 3" disabled><span aria-hidden="true">03</span></button>
-            <button type="button" class="glitch-tile" data-tile="3" aria-label="Tile 4" disabled><span aria-hidden="true">04</span></button>
-            <button type="button" class="glitch-tile" data-tile="4" aria-label="Tile 5" disabled><span aria-hidden="true">05</span></button>
-            <button type="button" class="glitch-tile" data-tile="5" aria-label="Tile 6" disabled><span aria-hidden="true">06</span></button>
+        <div class="terminal-game__console">
+          <div id="quest-log" class="terminal-game__log" role="log" aria-label="Terminal output"></div>
+          <form id="quest-form" autocomplete="off">
+            <span aria-hidden="true">›</span>
+            <input id="quest-command" type="text" aria-label="Game command" placeholder="Type help…" maxlength="64" spellcheck="false" autocapitalize="none" required />
+            <button type="submit">Run</button>
+          </form>
+          <div class="terminal-game__shortcuts" role="group" aria-label="Command shortcuts">
+            <button type="button" data-quest="help">help</button>
+            <button type="button" data-quest="ls -a">ls -a</button>
+            <button type="button" data-quest="cat .clue" hidden>cat .clue</button>
+            <button type="button" data-quest="unlock " hidden>unlock …</button>
+            <button type="button" data-quest="reset">Reset</button>
           </div>
-          <p class="glitch-arcade__status" id="arcade-status" role="status">Choose a mode to play.</p>
+          <a id="quest-gallery" href="#photography" hidden>Open the photography gallery ↗</a>
         </div>
       </div>
     </section>

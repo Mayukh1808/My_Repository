@@ -418,99 +418,85 @@ portraitButton.addEventListener('click', () => {
   portraitScanTimer = setTimeout(unlockPortrait, 1100);
 });
 portraitButton.hidden = false;
-/* ---------- Glitch Hunt arcade ---------- */
-const arcade = document.querySelector('.glitch-arcade');
-const arcadeTiles = [...arcade.querySelectorAll('[data-tile]')];
-const arcadeModes = [...arcade.querySelectorAll('[data-arcade-mode]')];
-const arcadeScore = arcade.querySelector('#arcade-score');
-const arcadeTime = arcade.querySelector('#arcade-time');
-const arcadeClock = arcade.querySelector('#arcade-clock');
-const arcadeStatus = arcade.querySelector('#arcade-status');
-const arcadeGoal = 10;
-const arcadeDuration = 15;
-let arcadeHits = 0;
-let arcadeTarget = -1;
-let arcadeDeadline = null;
-let arcadeTimer;
-let arcadeModeButton;
+/* ---------- Darkroom quest: fictional commands, no system access ---------- */
+const quest = document.querySelector('.terminal-game');
+const questLog = document.getElementById('quest-log');
+const questForm = document.getElementById('quest-form');
+const questInput = document.getElementById('quest-command');
+const questGallery = document.getElementById('quest-gallery');
+const questClueButton = quest.querySelector('[data-quest="cat .clue"]');
+const questUnlockButton = quest.querySelector('[data-quest="unlock "]');
+const questSteps = new Set();
 
-function moveGlitch(next) {
-  arcadeTarget = next;
-  arcadeTiles.forEach((tile, index) => {
-    const target = index === next;
-    tile.classList.toggle('is-target', target);
-    tile.setAttribute('aria-label', target ? `Tile ${index + 1}, glitch` : `Tile ${index + 1}`);
-  });
+function questPrint(text, solved = false) {
+  const line = document.createElement('p');
+  line.textContent = text;
+  if (solved) line.dataset.solved = '';
+  questLog.append(line);
+  if (questLog.children.length > 25) questLog.firstElementChild.remove();
+  questLog.scrollTop = questLog.scrollHeight;
 }
 
-function pickGlitch() {
-  const choices = arcadeTiles.map((_, index) => index).filter((index) => index !== arcadeTarget);
-  moveGlitch(choices[Math.floor(Math.random() * choices.length)]);
+function questMark(step) {
+  questSteps.add(step);
+  quest.querySelector(`[data-step="${step}"]`).dataset.done = '';
 }
 
-function finishArcade(won) {
-  window.clearInterval(arcadeTimer);
-  arcade.dataset.state = won ? 'cleared' : 'expired';
-  moveGlitch(-1);
-  if (arcadeTiles.includes(document.activeElement)) arcadeModeButton.focus({ preventScroll: true });
-  arcadeTiles.forEach((tile) => { tile.disabled = true; });
-  arcadeStatus.textContent = won ? 'Grid cleared! All 10 glitches caught.' : `Time’s up! You caught ${arcadeHits} of ${arcadeGoal}.`;
-}
-
-function tickArcade() {
-  const remaining = Math.max(0, (arcadeDeadline - performance.now()) / 1000);
-  arcadeClock.value = remaining;
-  arcadeTime.textContent = `${Math.ceil(remaining)}s`;
-  if (remaining === 0) finishArcade(false);
-}
-
-function startArcade(button) {
-  window.clearInterval(arcadeTimer);
-  arcadeModeButton = button;
-  const timed = button.dataset.arcadeMode === 'timed';
-  arcade.dataset.state = 'playing';
-  arcadeHits = 0;
-  arcadeScore.textContent = `0 / ${arcadeGoal}`;
-  arcadeDeadline = timed ? performance.now() + arcadeDuration * 1000 : null;
-  arcadeClock.hidden = !timed;
-  arcadeTime.textContent = timed ? `${arcadeDuration}s` : 'Untimed';
-  if (timed) arcadeClock.value = arcadeDuration;
-  arcadeTiles.forEach((tile) => { tile.disabled = false; tile.classList.remove('is-hit', 'is-miss'); });
-  pickGlitch();
-  arcadeStatus.textContent = `Glitch at tile ${arcadeTarget + 1}.`;
-  arcadeTiles[arcadeTarget].focus({ preventScroll: true });
-  if (timed) arcadeTimer = window.setInterval(tickArcade, 100);
-}
-
-arcadeModes.forEach((button) => button.addEventListener('click', () => startArcade(button)));
-arcadeTiles.forEach((tile, index) => {
-  tile.addEventListener('animationend', (event) => {
-    if (event.animationName === 'glitch-burst') tile.classList.remove('is-hit');
-    if (event.animationName === 'glitch-miss') tile.classList.remove('is-miss');
-  });
-  tile.addEventListener('click', () => {
-    if (arcade.dataset.state !== 'playing') return;
-    if (arcadeDeadline !== null && performance.now() >= arcadeDeadline) return tickArcade();
-    arcadeTiles.forEach((item) => item.classList.remove('is-hit', 'is-miss'));
-    if (index !== arcadeTarget) {
-      tile.classList.add('is-miss');
-      arcadeStatus.textContent = `Miss! Glitch is at tile ${arcadeTarget + 1}.`;
+function questRun(command) {
+  const parts = command.trim().toLowerCase().split(/\s+/);
+  const normalized = parts.join(' ');
+  if (!normalized) return;
+  switch (normalized) {
+    case 'reset':
+      questSteps.clear();
+      questLog.replaceChildren();
+      quest.querySelectorAll('[data-done]').forEach((step) => step.removeAttribute('data-done'));
+      questClueButton.hidden = questUnlockButton.hidden = questGallery.hidden = true;
+      questPrint('Darkroom console ready. Try help to begin.');
       return;
-    }
-    tile.classList.add('is-hit');
-    arcadeHits += 1;
-    arcadeScore.textContent = `${arcadeHits} / ${arcadeGoal}`;
-    if (arcadeHits === arcadeGoal) return finishArcade(true);
-    pickGlitch();
-    arcadeStatus.textContent = `${arcadeHits} caught. Next glitch: tile ${arcadeTarget + 1}.`;
-  });
-});
-arcade.addEventListener('keydown', (event) => {
-  if (arcade.dataset.state !== 'playing' || event.ctrlKey || event.altKey || event.metaKey || !/^[1-6]$/.test(event.key)) return;
+    case 'help':
+      questPrint('ls — list files | ls -a — include hidden files | cat <file> — read a game file | unlock <passphrase> — open the note | reset — start over');
+      return;
+    case 'ls':
+      questPrint('readme.txt');
+      return;
+    case 'ls -a':
+      questMark('files');
+      questClueButton.hidden = false;
+      questPrint('readme.txt   .clue');
+      return;
+    case 'cat readme.txt':
+      questPrint('The darkroom note is locked. Try ls -a to look for hidden files.');
+      return;
+    case 'cat .clue':
+      if (!questSteps.has('files')) return questPrint('Find the hidden file first. Try ls -a.');
+      questMark('clue');
+      questUnlockButton.hidden = false;
+      questPrint('I frame streets and mountains, but I never leave the camera. I open briefly to let light in. What am I? Use unlock followed by one word.');
+      return;
+  }
+  if (parts[0] !== 'unlock') return questPrint('Not a game command. Try help.');
+  if (!questSteps.has('clue')) return questPrint('Read the hidden clue before guessing.');
+  if (parts.length !== 2 || parts[1] !== 'shutter') return questPrint('Not quite. Think of the part that controls how long the light comes in.');
+  questMark('unlock');
+  questGallery.hidden = false;
+  questPrint('DARKROOM NOTE UNLOCKED\nOff-duty, I trade my keyboard for a camera. My gallery takes you from the streets of Kochi to the ridges of Sandakphu.', true);
+}
+
+questForm.addEventListener('submit', (event) => {
   event.preventDefault();
-  if (!event.repeat) arcadeTiles[Number(event.key) - 1].click();
+  questRun(questInput.value);
+  questInput.value = '';
 });
-arcade.hidden = false;
+quest.querySelectorAll('[data-quest]').forEach((button) => button.addEventListener('click', () => {
+  if (button.dataset.quest === 'unlock ') {
+    questInput.value = 'unlock ';
+    questInput.focus();
+  } else questRun(button.dataset.quest);
+}));
+questRun('reset');
+quest.hidden = false;
+
 /* ---------- One-time Bronze Award reveal ---------- */
 if ('IntersectionObserver' in window && !reducedMotion.matches) {
   const awardObserver = new IntersectionObserver((entries) => {
