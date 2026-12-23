@@ -761,6 +761,20 @@ body {
 .home__title { font-size: clamp(2.05rem, 4.35vw, 4.1rem); letter-spacing: -.065em; line-height: 1.08; }
 .home__title em { font-family: inherit; font-weight: inherit; font-style: normal; color: var(--accent); }
 .home__description { color: var(--muted); }
+.hero-bio-overlay { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .home__description { position: relative; }
+  .home__description.is-typing .hero-bio-source { opacity: 0; }
+  .home__description.is-typing .hero-bio-overlay {
+    display: block; position: absolute; inset: 0; pointer-events: none; user-select: none;
+  }
+  .hero-bio-rest { visibility: hidden; }
+  .hero-bio-caret { position: relative; }
+  .hero-bio-caret::after {
+    content: ''; position: absolute; left: .07em; top: .09em;
+    width: .46em; height: .9em; background: var(--accent);
+  }
+}
 .hero-tags li { border-radius: .3rem; }
 .hero-stats div, .hero-stats div:first-child { background: var(--bg-alt); border-color: var(--border); color: var(--text); border-radius: .4rem; }
 .hero-stats dd { color: var(--accent-2); }

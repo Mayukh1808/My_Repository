@@ -255,6 +255,56 @@ if ('IntersectionObserver' in window) {
 } else {
   decodeHeadline();
 }
+/* Type the hero bio on entry, keeping the full text available to screen readers. */
+const heroBio = document.querySelector('.home__description');
+const heroBioText = [...heroBio.querySelector('.hero-bio-source').textContent];
+const heroBioTyped = heroBio.querySelector('.hero-bio-typed');
+const heroBioRest = heroBio.querySelector('.hero-bio-rest');
+let heroBioFrame;
+
+function finishHeroBio() {
+  cancelAnimationFrame(heroBioFrame);
+  heroBio.classList.remove('is-typing');
+  heroBioTyped.textContent = '';
+  heroBioRest.textContent = '';
+}
+
+function typeHeroBio() {
+  if (reducedMotion.matches) return;
+  finishHeroBio();
+  heroBioRest.textContent = heroBioText.join('');
+  heroBio.classList.add('is-typing');
+  let start;
+  let previousCount = 0;
+  function type(now) {
+    start ??= now;
+    const count = Math.max(0, Math.floor((now - start - 180) / 15));
+    if (count >= heroBioText.length) return finishHeroBio();
+    if (count !== previousCount) {
+      heroBioTyped.textContent = heroBioText.slice(0, count).join('');
+      heroBioRest.textContent = heroBioText.slice(count).join('');
+      previousCount = count;
+    }
+    heroBioFrame = requestAnimationFrame(type);
+  }
+  heroBioFrame = requestAnimationFrame(type);
+}
+
+reducedMotion.addEventListener('change', () => {
+  if (reducedMotion.matches) finishHeroBio();
+});
+if ('IntersectionObserver' in window) {
+  let bioInView = false;
+  const bioObserver = new IntersectionObserver(([entry]) => {
+    const isVisible = entry.isIntersecting && entry.intersectionRatio >= .25;
+    if (isVisible === bioInView) return;
+    bioInView = isVisible;
+    if (isVisible) typeHeroBio();
+    else finishHeroBio();
+  }, { rootMargin: '-68px 0px 0px', threshold: .25 });
+  bioObserver.observe(heroBio);
+}
+
 /* ---------- Pointer-reactive portrait and replayable scan ---------- */
 const portraitCard = document.querySelector('.profile-panel');
 const portraitBeam = portraitCard.querySelector('.portrait-beam');
