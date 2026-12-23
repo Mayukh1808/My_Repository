@@ -556,6 +556,16 @@ img { max-width: 100%; display: block; }
 .onl-card__main strong { color: var(--text); }
 .onl-card .button { flex: none; }
 
+.onl-reels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; margin-top: 1rem; }
+.onl-reel { min-width: 0; }
+.onl-reel video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #0e0907; border: 1px solid var(--border); border-radius: .4rem; }
+.onl-reel figcaption { margin-top: .35rem; color: var(--muted); font-size: .78rem; }
+.onl-reel figcaption strong { color: var(--text); }
+.onl-reels__insta { margin-top: .8rem; color: var(--muted); font-size: .78rem; }
+.onl-reels__insta a { color: var(--accent-2); }
+.onl-reels__insta a:hover { text-decoration: underline; }
+@media (max-width: 700px) { .onl-reels { grid-template-columns: 1fr; } }
+
 /* ---------- Footer ---------- */
 .footer {
   padding: 3rem 0;
