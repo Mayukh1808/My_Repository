@@ -286,58 +286,96 @@ portraitButton.addEventListener('click', () => {
   portraitBeam.classList.add('is-replaying');
 });
 portraitButton.hidden = false;
-/* ---------- Signal Lock: a four-symbol memory game ---------- */
-const signalGame = document.querySelector('.signal-lock');
-const signalAction = signalGame.querySelector('#signal-action');
-const signalStatus = signalGame.querySelector('#signal-status');
-const signalCells = [...signalGame.querySelectorAll('#signal-readout span')];
-const signalPads = [...signalGame.querySelectorAll('[data-signal]')];
-const signalNames = ['Up', 'Block', 'Gem', 'Dot'];
-const signalGlyphs = ['▲', '■', '◆', '●'];
-let signalPattern = [];
-let signalInputs = [];
-let signalRound = 'idle';
+/* ---------- Glitch Hunt arcade ---------- */
+const arcade = document.querySelector('.glitch-arcade');
+const arcadeTiles = [...arcade.querySelectorAll('[data-tile]')];
+const arcadeModes = [...arcade.querySelectorAll('[data-arcade-mode]')];
+const arcadeScore = arcade.querySelector('#arcade-score');
+const arcadeTime = arcade.querySelector('#arcade-time');
+const arcadeClock = arcade.querySelector('#arcade-clock');
+const arcadeStatus = arcade.querySelector('#arcade-status');
+const arcadeGoal = 10;
+const arcadeDuration = 15;
+let arcadeHits = 0;
+let arcadeTarget = -1;
+let arcadeDeadline = null;
+let arcadeTimer;
+let arcadeModeButton;
 
-function renderSignalRound(round, message) {
-  signalRound = round;
-  signalGame.dataset.round = round;
-  signalPads.forEach((pad) => { pad.disabled = round !== 'guess'; });
-  signalAction.textContent = { idle: 'Show pattern ↗', preview: 'Ready · hide pattern', guess: 'Show pattern again', won: 'Play again ↗', missed: 'Retry ↗' }[round];
-  signalCells.forEach((cell, i) => {
-    const symbol = (round === 'preview' ? signalPattern : signalInputs)[i];
-    cell.textContent = symbol === undefined ? '·' : signalGlyphs[symbol];
-    cell.toggleAttribute('data-hit', round === 'guess' && i === signalInputs.length - 1);
+function moveGlitch(next) {
+  arcadeTarget = next;
+  arcadeTiles.forEach((tile, index) => {
+    const target = index === next;
+    tile.classList.toggle('is-target', target);
+    tile.setAttribute('aria-label', target ? `Tile ${index + 1}, glitch` : `Tile ${index + 1}`);
   });
-  signalStatus.textContent = message;
 }
 
-signalAction.addEventListener('click', () => {
-  if (signalRound === 'preview') {
-    signalInputs = [];
-    renderSignalRound('guess', 'Pattern hidden. Repeat the four signals.');
-    signalPads[0].focus({ preventScroll: true });
-    return;
-  }
-  if (signalRound === 'idle' || signalRound === 'won') {
-    signalPattern = signalCells.map(() => Math.floor(Math.random() * signalPads.length));
-  }
-  signalInputs = [];
-  renderSignalRound('preview', `Pattern: ${signalPattern.map((symbol) => signalNames[symbol]).join(', ')}.`);
-});
+function pickGlitch() {
+  const choices = arcadeTiles.map((_, index) => index).filter((index) => index !== arcadeTarget);
+  moveGlitch(choices[Math.floor(Math.random() * choices.length)]);
+}
 
-signalPads.forEach((pad, index) => pad.addEventListener('click', () => {
-  if (signalRound !== 'guess') return;
-  if (index !== signalPattern[signalInputs.length]) {
-    renderSignalRound('missed', 'Signal mismatch. Retry to see the same pattern.');
-    signalAction.focus({ preventScroll: true });
-    return;
-  }
-  signalInputs.push(index);
-  if (signalInputs.length === signalPattern.length) {
-    renderSignalRound('won', 'Signal locked. You got all four!');
-    signalAction.focus({ preventScroll: true });
-  } else {
-    renderSignalRound('guess', `${signalInputs.length} of ${signalPattern.length} signals matched.`);
-  }
-}));
-signalGame.hidden = false;
+function finishArcade(won) {
+  window.clearInterval(arcadeTimer);
+  arcade.dataset.state = won ? 'cleared' : 'expired';
+  moveGlitch(-1);
+  if (arcadeTiles.includes(document.activeElement)) arcadeModeButton.focus({ preventScroll: true });
+  arcadeTiles.forEach((tile) => { tile.disabled = true; });
+  arcadeStatus.textContent = won ? 'Grid cleared! All 10 glitches caught.' : `Time’s up! You caught ${arcadeHits} of ${arcadeGoal}.`;
+}
+
+function tickArcade() {
+  const remaining = Math.max(0, (arcadeDeadline - performance.now()) / 1000);
+  arcadeClock.value = remaining;
+  arcadeTime.textContent = `${Math.ceil(remaining)}s`;
+  if (remaining === 0) finishArcade(false);
+}
+
+function startArcade(button) {
+  window.clearInterval(arcadeTimer);
+  arcadeModeButton = button;
+  const timed = button.dataset.arcadeMode === 'timed';
+  arcade.dataset.state = 'playing';
+  arcadeHits = 0;
+  arcadeScore.textContent = `0 / ${arcadeGoal}`;
+  arcadeDeadline = timed ? performance.now() + arcadeDuration * 1000 : null;
+  arcadeClock.hidden = !timed;
+  arcadeTime.textContent = timed ? `${arcadeDuration}s` : 'Untimed';
+  if (timed) arcadeClock.value = arcadeDuration;
+  arcadeTiles.forEach((tile) => { tile.disabled = false; tile.classList.remove('is-hit', 'is-miss'); });
+  pickGlitch();
+  arcadeStatus.textContent = `Glitch at tile ${arcadeTarget + 1}.`;
+  arcadeTiles[arcadeTarget].focus({ preventScroll: true });
+  if (timed) arcadeTimer = window.setInterval(tickArcade, 100);
+}
+
+arcadeModes.forEach((button) => button.addEventListener('click', () => startArcade(button)));
+arcadeTiles.forEach((tile, index) => {
+  tile.addEventListener('animationend', (event) => {
+    if (event.animationName === 'glitch-burst') tile.classList.remove('is-hit');
+    if (event.animationName === 'glitch-miss') tile.classList.remove('is-miss');
+  });
+  tile.addEventListener('click', () => {
+    if (arcade.dataset.state !== 'playing') return;
+    if (arcadeDeadline !== null && performance.now() >= arcadeDeadline) return tickArcade();
+    arcadeTiles.forEach((item) => item.classList.remove('is-hit', 'is-miss'));
+    if (index !== arcadeTarget) {
+      tile.classList.add('is-miss');
+      arcadeStatus.textContent = `Miss! Glitch is at tile ${arcadeTarget + 1}.`;
+      return;
+    }
+    tile.classList.add('is-hit');
+    arcadeHits += 1;
+    arcadeScore.textContent = `${arcadeHits} / ${arcadeGoal}`;
+    if (arcadeHits === arcadeGoal) return finishArcade(true);
+    pickGlitch();
+    arcadeStatus.textContent = `${arcadeHits} caught. Next glitch: tile ${arcadeTarget + 1}.`;
+  });
+});
+arcade.addEventListener('keydown', (event) => {
+  if (arcade.dataset.state !== 'playing' || event.ctrlKey || event.altKey || event.metaKey || !/^[1-6]$/.test(event.key)) return;
+  event.preventDefault();
+  if (!event.repeat) arcadeTiles[Number(event.key) - 1].click();
+});
+arcade.hidden = false;

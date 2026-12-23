@@ -821,44 +821,44 @@ body {
   .about__stat { min-width: 0; }
   .about__stat-label { overflow-wrap: anywhere; }
 }
-/* ---------- Signal Lock mini-game ---------- */
-.signal-lock {
-  width: min(calc(100% - 3rem), 1052px);
-  margin: clamp(1rem, 2.4vw, 1.8rem) auto 0;
+/* ---------- Glitch Hunt mini-game ---------- */
+.glitch-arcade {
+  width: min(calc(100% - 3rem), 1052px); margin: clamp(1rem,2.4vw,1.8rem) auto 0;
   border: 1px solid var(--border); border-radius: .65rem; background: var(--bg-alt);
 }
-.signal-lock > .terminal-window__bar { border-radius: .6rem .6rem 0 0; }
-.signal-lock__body {
-  display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
-  align-items: center; gap: clamp(1rem, 4vw, 2.6rem); padding: clamp(1rem, 3vw, 2rem);
-}
-.signal-lock__eyebrow { color: var(--accent-2); font-size: .74rem; margin-bottom: .35rem; }
-.signal-lock h2 { font-size: clamp(1.4rem, 3.4vw, 2.2rem); letter-spacing: -.06em; margin-bottom: .35rem; }
-.signal-lock__intro > p:not(.signal-lock__eyebrow) { color: var(--muted); font-size: .88rem; max-width: 36ch; }
-.signal-lock__action, .signal-lock__pads button { font: inherit; min-height: 44px; border: 1px solid var(--border); border-radius: .38rem; }
-.signal-lock__action { margin-top: .85rem; padding: .45rem .8rem; color: var(--ink); background: var(--accent); font-size: .84rem; font-weight: 700; }
-.signal-lock__action:hover { background: var(--accent-2); }
-.signal-lock__console { border: 1px solid var(--border); border-radius: .55rem; padding: clamp(.55rem, 2vw, .9rem); background: #110d0a; min-width: 0; }
-.signal-lock__readout, .signal-lock__pads { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: .35rem; }
-.signal-lock__readout span {
-  display: grid; place-items: center; min-height: 54px; border: 1px solid #52321d;
-  border-radius: .28rem; color: var(--accent); background: linear-gradient(#311c10,#1d130d);
-  font-size: clamp(1.3rem, 4vw, 2rem); line-height: 1;
-}
-.signal-lock__pads { margin-top: .45rem; }
-.signal-lock__pads button { display: grid; align-content: center; gap: .1rem; padding: .3rem .12rem; background: var(--card); color: var(--text); font-size: .7rem; line-height: 1.2; }
-.signal-lock__pads button span { font-size: 1rem; color: var(--accent-2); }
-.signal-lock__pads button:disabled { color: var(--muted); }
-.signal-lock__pads button:not(:disabled):is(:hover,:active,:focus-visible) { background: #43281a; border-color: var(--accent-2); }
-.signal-lock__status { min-height: 3em; padding-top: .45rem; color: var(--muted); font-size: .78rem; }
-.signal-lock[data-round="won"] .signal-lock__readout span { background: var(--accent); color: var(--ink); }
-.signal-lock[data-round="won"] .signal-lock__status { color: var(--accent-2); }
+.glitch-arcade > .terminal-window__bar { border-radius: .6rem .6rem 0 0; }
+.glitch-arcade__body { display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); align-items: center; gap: clamp(1rem,4vw,2.6rem); padding: clamp(1rem,3vw,2rem); }
+.glitch-arcade__eyebrow { color: var(--accent-2); font-size: .74rem; margin-bottom: .3rem; }
+.glitch-arcade h2 { font-size: clamp(1.55rem,4vw,2.55rem); letter-spacing: -.07em; margin-bottom: .35rem; }
+.glitch-arcade__intro { color: var(--muted); font-size: .88rem; max-width: 40ch; }
+.glitch-arcade__actions { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .85rem; }
+.glitch-arcade button { font: inherit; min-height: 44px; border: 1px solid var(--border); border-radius: .38rem; }
+.glitch-arcade__actions button { padding: .4rem .65rem; font-size: .78rem; font-weight: 700; color: var(--text); background: var(--card); }
+.glitch-arcade__actions button:first-child { color: var(--ink); background: var(--accent); }
+.glitch-arcade__actions button:hover { color: var(--ink); background: var(--accent-2); }
+.glitch-arcade__console { min-width: 0; padding: .7rem; border: 1px solid var(--border); border-radius: .55rem; background: #110d0a; }
+.glitch-arcade__hud { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .3rem; color: var(--muted); font-size: .77rem; }
+.glitch-arcade__hud strong { color: var(--accent-2); }
+.glitch-arcade progress:not([hidden]) { display: block; width: 100%; height: .36rem; margin-top: .35rem; accent-color: var(--accent); }
+.glitch-arcade__grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .35rem; margin-top: .55rem; }
+.glitch-tile { position: relative; min-width: 0; height: clamp(50px,9vw,76px); isolation: isolate; background: #251812; color: var(--muted); }
+.glitch-tile span { position: absolute; left: .35rem; top: .2rem; font-size: .64rem; }
+.glitch-tile:not(:disabled):hover { border-color: var(--accent-2); }
+.glitch-tile.is-target { border-color: var(--accent); background: #55301d; color: #fff0e5; }
+.glitch-tile.is-target::before { content: ''; display: block; margin: auto; width: .9rem; height: .9rem; border-radius: .12rem; rotate: 45deg; background: #ffe0a8; box-shadow: 0 0 17px #ffab5b; }
+.glitch-tile.is-miss { border-color: #ff806d; }
+.glitch-arcade__status { min-height: 2.9em; padding-top: .45rem; color: var(--muted); font-size: .76rem; }
+.glitch-arcade[data-state="cleared"] .glitch-arcade__console { border-color: var(--accent-2); }
 @media (prefers-reduced-motion: no-preference) {
-  .signal-lock__readout span[data-hit] { animation: signal-hit .35s ease-out both; }
-  @keyframes signal-hit { from { background: #ffc393; color: #24130d; } to { background: #291a12; color: #ffc393; } }
+  .glitch-tile.is-target::before { animation: glitch-spawn .28s cubic-bezier(.2,.8,.3,1.25) both; }
+  .glitch-tile.is-hit::after { content: ''; pointer-events: none; position: absolute; inset: 20%; border: 2px solid #ffe0a8; border-radius: .3rem; animation: glitch-burst .38s ease-out both; }
+  .glitch-tile.is-miss { animation: glitch-miss .22s ease-out; }
+  @keyframes glitch-spawn { from { scale: .2; opacity: .25; } to { scale: 1; opacity: 1; } }
+  @keyframes glitch-burst { from { scale: .4; opacity: 1; } to { scale: 1.65; opacity: 0; } }
+  @keyframes glitch-miss { 30% { translate: -2px 0; } 65% { translate: 2px 0; } }
 }
-@media (max-width: 660px) { .signal-lock__body { grid-template-columns: minmax(0, 1fr); } }
-@media (max-width: 480px) { .signal-lock { width: calc(100% - 2rem); } }
+@media (max-width: 660px) { .glitch-arcade__body { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 480px) { .glitch-arcade { width: calc(100% - 2rem); } }
 
 /* ---------- Desktop console cursors ---------- */
 @media (hover: hover) and (pointer: fine) and (forced-colors: none) {

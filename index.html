@@ -81,26 +81,30 @@
         <a href="https://drive.google.com/uc?export=download&amp;id=18RAv09Y3BQAxQsEuGAsbGDTZ7uUYkCws" class="profile-panel__resume" target="_blank" rel="noopener">Download my resume <span aria-hidden="true">↗</span></a>
       </aside>
     </div>
-    <section class="signal-lock" aria-labelledby="signal-title" hidden>
-      <div class="terminal-window__bar" aria-hidden="true"><span class="terminal-window__dots">● ● ●</span> signal-lock.exe</div>
-      <div class="signal-lock__body">
-        <div class="signal-lock__intro">
-          <p class="signal-lock__eyebrow">// MINI-GAME</p>
-          <h2 id="signal-title">Signal Lock</h2>
-          <p>Memorize four signals, then tap them back in order. No timer.</p>
-          <button type="button" class="signal-lock__action" id="signal-action">Show pattern <span aria-hidden="true">↗</span></button>
-        </div>
-        <div class="signal-lock__console">
-          <p class="signal-lock__readout" id="signal-readout" aria-hidden="true">
-            <span>·</span><span>·</span><span>·</span><span>·</span>
-          </p>
-          <div class="signal-lock__pads" role="group" aria-label="Signal buttons">
-            <button type="button" data-signal="0" disabled><span aria-hidden="true">▲</span> Up</button>
-            <button type="button" data-signal="1" disabled><span aria-hidden="true">■</span> Block</button>
-            <button type="button" data-signal="2" disabled><span aria-hidden="true">◆</span> Gem</button>
-            <button type="button" data-signal="3" disabled><span aria-hidden="true">●</span> Dot</button>
+    <section class="glitch-arcade" aria-labelledby="arcade-title" hidden>
+      <div class="terminal-window__bar" aria-hidden="true"><span class="terminal-window__dots">● ● ●</span> glitch-hunt.exe</div>
+      <div class="glitch-arcade__body">
+        <div>
+          <p class="glitch-arcade__eyebrow">// TERMINAL ARCADE</p>
+          <h2 id="arcade-title">Glitch Hunt</h2>
+          <p class="glitch-arcade__intro">Catch 10 rogue pixels. Each hit makes the glitch jump to a new tile. Tap the grid or press 1–6 while playing.</p>
+          <div class="glitch-arcade__actions">
+            <button type="button" data-arcade-mode="timed">15s challenge ↗</button>
+            <button type="button" data-arcade-mode="practice">Practice · no timer</button>
           </div>
-          <p class="signal-lock__status" id="signal-status" role="status">Ready. Press Show pattern to play.</p>
+        </div>
+        <div class="glitch-arcade__console">
+          <div class="glitch-arcade__hud"><span>Hits <strong id="arcade-score">0 / 10</strong></span><span>Time <strong id="arcade-time">—</strong></span></div>
+          <progress id="arcade-clock" value="15" max="15" aria-label="Seconds remaining" hidden></progress>
+          <div class="glitch-arcade__grid" role="group" aria-label="Glitch Hunt tiles">
+            <button type="button" class="glitch-tile" data-tile="0" aria-label="Tile 1" disabled><span aria-hidden="true">01</span></button>
+            <button type="button" class="glitch-tile" data-tile="1" aria-label="Tile 2" disabled><span aria-hidden="true">02</span></button>
+            <button type="button" class="glitch-tile" data-tile="2" aria-label="Tile 3" disabled><span aria-hidden="true">03</span></button>
+            <button type="button" class="glitch-tile" data-tile="3" aria-label="Tile 4" disabled><span aria-hidden="true">04</span></button>
+            <button type="button" class="glitch-tile" data-tile="4" aria-label="Tile 5" disabled><span aria-hidden="true">05</span></button>
+            <button type="button" class="glitch-tile" data-tile="5" aria-label="Tile 6" disabled><span aria-hidden="true">06</span></button>
+          </div>
+          <p class="glitch-arcade__status" id="arcade-status" role="status">Choose a mode to play.</p>
         </div>
       </div>
     </section>
