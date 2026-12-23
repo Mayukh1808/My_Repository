@@ -491,3 +491,49 @@ if ('IntersectionObserver' in window && !reducedMotion.matches) {
   }, { threshold: .35 });
   document.querySelectorAll('[data-bronze-awards]').forEach((card) => awardObserver.observe(card));
 }
+/* ---------- Photography lightbox ---------- */
+const photoGrid = document.getElementById('photo-grid');
+const photoViewer = document.getElementById('photo-viewer');
+const photoImage = document.getElementById('photo-large');
+const photoCaption = document.getElementById('photo-caption');
+const photoIndex = document.getElementById('photo-index');
+const photoClose = photoViewer.querySelector('[data-photo-close]');
+const photoPrev = photoViewer.querySelector('[data-photo-prev]');
+const photoNext = photoViewer.querySelector('[data-photo-next]');
+let photoFrames = [];
+let photoPosition = 0;
+let photoOpener;
+
+function showPhoto(index) {
+  photoPosition = (index + photoFrames.length) % photoFrames.length;
+  const frame = photoFrames[photoPosition];
+  const thumb = frame.querySelector('img');
+  photoImage.src = frame.href;
+  photoImage.alt = thumb.alt;
+  photoCaption.textContent = frame.querySelector('.photo-frame__caption')?.textContent.trim() || thumb.alt;
+  photoIndex.textContent = `Frame ${photoPosition + 1} / ${photoFrames.length}`;
+  photoPrev.disabled = photoNext.disabled = photoFrames.length < 2;
+}
+
+photoGrid.addEventListener('click', (event) => {
+  const frame = event.target.closest('a[data-photo-frame]');
+  if (!frame || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || typeof photoViewer.showModal !== 'function') return;
+  const frames = [...photoGrid.querySelectorAll('a[data-photo-frame]')].filter((item) => item.querySelector('img'));
+  const index = frames.indexOf(frame);
+  if (index < 0) return;
+  event.preventDefault();
+  photoFrames = frames;
+  photoOpener = frame;
+  showPhoto(index);
+  photoViewer.showModal();
+  photoClose.focus();
+});
+photoPrev.addEventListener('click', () => showPhoto(photoPosition - 1));
+photoNext.addEventListener('click', () => showPhoto(photoPosition + 1));
+photoClose.addEventListener('click', () => photoViewer.close());
+photoViewer.addEventListener('close', () => photoOpener?.focus({ preventScroll: true }));
+photoViewer.addEventListener('keydown', (event) => {
+  if (photoFrames.length < 2 || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+  event.preventDefault();
+  showPhoto(photoPosition + (event.key === 'ArrowLeft' ? -1 : 1));
+});
