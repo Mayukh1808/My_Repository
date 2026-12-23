@@ -416,3 +416,14 @@ arcade.addEventListener('keydown', (event) => {
   if (!event.repeat) arcadeTiles[Number(event.key) - 1].click();
 });
 arcade.hidden = false;
+/* ---------- One-time Bronze Award reveal ---------- */
+if ('IntersectionObserver' in window && !reducedMotion.matches) {
+  const awardObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('is-awarded');
+      awardObserver.unobserve(entry.target);
+    });
+  }, { threshold: .35 });
+  document.querySelectorAll('[data-bronze-awards]').forEach((card) => awardObserver.observe(card));
+}
