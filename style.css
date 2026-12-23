@@ -660,3 +660,24 @@ img { max-width: 100%; display: block; }
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* ---------- Hero terminal ---------- */
+.hero-decode { position: relative; white-space: nowrap; }
+.hero-decode > [aria-hidden] { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.hero-decode.is-decoding > :first-child { opacity: 0; }
+.hero-terminal { margin-top: 1.2rem; max-width: 33rem; min-width: 0; border: 1px solid #ffad7460; border-radius: .7rem; background: #17110f; overflow: hidden; color: #fff2e8; font: .83rem/1.45 ui-monospace, SFMono-Regular, Consolas, monospace; }
+.hero-terminal__bar { padding: .48rem .8rem; background: #30231e; color: #e9cdb9; }
+.hero-terminal__bar span { color: #ff9b55; margin-right: .55rem; }
+.hero-terminal__body { padding: .65rem .8rem .75rem; }
+.hero-terminal__prompt { color: #ffb574; }
+.hero-terminal__screen { min-height: 2.9em; margin: .25rem 0 .45rem; overflow-wrap: anywhere; }
+.hero-terminal__commands { display: flex; flex-wrap: wrap; gap: .35rem; }
+.hero-terminal__commands button { font: inherit; min-height: 44px; border: 1px solid #ffad7460; border-radius: .4rem; padding: .25rem .65rem; background: transparent; color: inherit; cursor: pointer; }
+.hero-terminal__commands button:hover { border-color: #ffb574; }
+.hero-terminal__commands button[aria-pressed="true"] { background: #ffb574; color: #21120c; }
+.hero-terminal__screen.is-typing::after { content: '▌'; color: #ffb574; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-decode.is-decoding > :first-child { opacity: 1; }
+  .hero-decode > [aria-hidden], .hero-terminal__screen.is-typing::after { display: none; }
+}

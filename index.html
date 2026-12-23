@@ -36,7 +36,7 @@
     <div class="home__container container grid">
       <div class="home__data">
         <p class="home__greeting"><span aria-hidden="true">✳</span> Introduction</p>
-        <h1 class="home__title" id="hero-title">I build <em>reliable</em><br /> backend systems.</h1>
+        <h1 class="home__title" id="hero-title">I build <em class="hero-decode"><span>reliable</span><span id="hero-decode" aria-hidden="true"></span></em><br /> backend systems.</h1>
         <p class="home__description">I’m Mayukh, a software engineer at CGI in Bangalore. I build Java microservices, REST APIs, and batch workflows for enterprise applications.</p>
         <ul class="hero-tags" aria-label="Core technologies">
           <li>Java</li><li>Spring Boot</li><li>Microservices</li><li>REST APIs</li>
@@ -48,6 +48,19 @@
         <div class="home__buttons">
           <a href="#contact" class="button button--primary">Get in touch <span aria-hidden="true">↗</span></a>
           <a href="#projects" class="button button--ghost">View my work <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="hero-terminal" id="hero-terminal" aria-label="Interactive portfolio terminal" hidden>
+          <div class="hero-terminal__bar"><span aria-hidden="true">● ● ●</span> portfolio.console</div>
+          <div class="hero-terminal__body">
+            <p class="hero-terminal__prompt"><span aria-hidden="true">›</span> <span id="terminal-command">whoami</span></p>
+            <p class="hero-terminal__screen" id="terminal-screen" aria-hidden="true"></p>
+            <p class="sr-only" id="terminal-status" role="status"></p>
+            <div class="hero-terminal__commands" role="group" aria-label="Preview a portfolio command">
+              <button type="button" data-terminal="whoami" aria-pressed="true">whoami</button>
+              <button type="button" data-terminal="stack" aria-pressed="false">stack</button>
+              <button type="button" data-terminal="work" aria-pressed="false">work</button>
+            </div>
+          </div>
         </div>
       </div>
       <aside class="profile-panel" aria-label="Mayukh’s profile">

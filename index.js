@@ -150,3 +150,80 @@ filterButtons.forEach((button) => button.addEventListener('click', () => {
 }));
 projectFilters.hidden = false;
 filterProjects(filterButtons[0]);
+
+/* ---------- Portfolio console: fixed, local responses ---------- */
+const terminalPanel = document.getElementById('hero-terminal');
+const terminalCommand = document.getElementById('terminal-command');
+const terminalScreen = document.getElementById('terminal-screen');
+const terminalStatus = document.getElementById('terminal-status');
+const terminalButtons = [...terminalPanel.querySelectorAll('[data-terminal]')];
+const terminalResponses = {
+  whoami: 'Mayukh Bhattacharya / Software Engineer at CGI',
+  stack: 'Java / Spring Boot / Spring Batch / Oracle SQL / MySQL',
+  work: 'Fund accounting systems / REST APIs / batch workflows',
+};
+const decodeOverlay = document.getElementById('hero-decode');
+const decodeWord = decodeOverlay.previousElementSibling.textContent;
+const decodeAlphabet = '01#%+?';
+let decodeFrame = 0;
+let terminalFrame = 0;
+let terminalText = terminalResponses.whoami;
+
+function revealHeadline() {
+  cancelAnimationFrame(decodeFrame);
+  decodeOverlay.textContent = '';
+  decodeOverlay.parentElement.classList.remove('is-decoding');
+}
+
+function decodeHeadline() {
+  if (reducedMotion.matches) return;
+  const start = performance.now();
+  let lastStep = -1;
+  function update(now) {
+    const step = Math.floor((now - start) / 70);
+    if (step >= decodeWord.length) return revealHeadline();
+    if (step !== lastStep) {
+      decodeOverlay.textContent = [...decodeWord].map((letter, index) => index < step ? letter : decodeAlphabet[(step + index * 5) % decodeAlphabet.length]).join('');
+      decodeOverlay.parentElement.classList.add('is-decoding');
+      lastStep = step;
+    }
+    decodeFrame = requestAnimationFrame(update);
+  }
+  decodeFrame = requestAnimationFrame(update);
+}
+
+function finishTerminal() {
+  cancelAnimationFrame(terminalFrame);
+  terminalScreen.textContent = terminalText;
+  terminalScreen.classList.remove('is-typing');
+}
+
+function runPortfolioCommand(button) {
+  cancelAnimationFrame(terminalFrame);
+  const command = button.dataset.terminal;
+  terminalText = terminalResponses[command];
+  terminalCommand.textContent = command;
+  terminalButtons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+  terminalStatus.textContent = terminalText;
+  if (reducedMotion.matches) return finishTerminal();
+  terminalScreen.classList.add('is-typing');
+  const start = performance.now();
+  function type(now) {
+    const size = Math.min(terminalText.length, Math.floor((now - start) / 12));
+    if (size >= terminalText.length) return finishTerminal();
+    terminalScreen.textContent = terminalText.slice(0, size);
+    terminalFrame = requestAnimationFrame(type);
+  }
+  terminalScreen.textContent = '';
+  terminalFrame = requestAnimationFrame(type);
+}
+
+reducedMotion.addEventListener('change', () => {
+  if (!reducedMotion.matches) return;
+  revealHeadline();
+  finishTerminal();
+});
+terminalButtons.forEach((button) => button.addEventListener('click', () => runPortfolioCommand(button)));
+terminalPanel.hidden = false;
+finishTerminal();
+decodeHeadline();
