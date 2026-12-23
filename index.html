@@ -6,13 +6,11 @@
   <title>Mayukh Bhattacharya — Software Engineer</title>
   <meta name="description" content="Portfolio of Mayukh Bhattacharya — Software Engineer at CGI building Java microservices, with an embedded systems & electronics background." />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
   <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="header" id="header">
     <nav class="nav container" aria-label="Main navigation">
@@ -33,9 +31,12 @@
 
   <main id="main">
   <section class="home" id="home" aria-labelledby="hero-title">
+    <div class="container shell-session">
+      <div class="terminal-window__bar shell-session__bar" aria-hidden="true"><span class="terminal-window__dots">● ● ●</span> mayukh@portfolio:~</div>
+    </div>
     <div class="home__container container grid">
       <div class="home__data">
-        <p class="home__greeting"><span aria-hidden="true">✳</span> Introduction</p>
+        <p class="home__greeting" aria-hidden="true"><span>›</span> ./start</p>
         <h1 class="home__title" id="hero-title"><span class="hero-decode"><span>I</span><span aria-hidden="true"></span></span> <span class="hero-decode"><span>build</span><span aria-hidden="true"></span></span> <em class="hero-decode"><span>reliable</span><span aria-hidden="true"></span></em><br /> <span class="hero-decode"><span>backend</span><span aria-hidden="true"></span></span> <span class="hero-decode"><span>systems.</span><span aria-hidden="true"></span></span></h1>
         <p class="home__description">I’m Mayukh, a software engineer at CGI in Bangalore. I build Java microservices, REST APIs, and batch workflows for enterprise applications.</p>
         <ul class="hero-tags" aria-label="Core technologies">
@@ -86,10 +87,11 @@
   </section>
 
   <!-- ===== ABOUT ===== -->
-  <section class="section about" id="about">
-    <div class="container">
-      <span class="section__subtitle">Who I am</span>
-      <h2 class="section__title">About Me</h2>
+  <section class="section about" id="about" aria-labelledby="about-title">
+    <div class="container terminal-window">
+      <div class="terminal-window__bar" aria-hidden="true"><span class="terminal-window__dots">● ● ●</span> about.txt</div>
+      <p class="section__subtitle window-command" aria-hidden="true"><span>›</span> cat about.txt</p>
+      <h2 class="section__title" id="about-title">About Me</h2>
 
       <div class="about__container grid">
         <div class="about__img">
@@ -149,10 +151,11 @@
   </section>
 
   <!-- ===== SKILLS ===== -->
-  <section class="section skills" id="skills">
-    <div class="container">
-      <span class="section__subtitle">What I work with</span>
-      <h2 class="section__title">Skills</h2>
+  <section class="section skills" id="skills" aria-labelledby="skills-title">
+    <div class="container terminal-window">
+      <div class="terminal-window__bar" aria-hidden="true"><span class="terminal-window__dots">● ● ●</span> stack.json</div>
+      <p class="section__subtitle window-command" aria-hidden="true"><span>›</span> cat stack.json</p>
+      <h2 class="section__title" id="skills-title">Skills</h2>
 
       <div class="skills__container grid">
         <div class="skills__group">
@@ -218,10 +221,11 @@
   </section>
 
   <!-- ===== EXPERIENCE & EDUCATION ===== -->
-  <section class="section experience" id="experience">
-    <div class="container">
-      <span class="section__subtitle">My journey</span>
-      <h2 class="section__title">Experience &amp; Education</h2>
+  <section class="section experience" id="experience" aria-labelledby="experience-title">
+    <div class="container terminal-window">
+      <div class="terminal-window__bar" aria-hidden="true"><span class="terminal-window__dots">● ● ●</span> career.log</div>
+      <p class="section__subtitle window-command" aria-hidden="true"><span>›</span> cat career.log</p>
+      <h2 class="section__title" id="experience-title">Experience &amp; Education</h2>
 
       <div class="timeline">
         <div class="timeline__item">
@@ -272,10 +276,11 @@
   </section>
 
   <!-- ===== PROJECTS ===== -->
-  <section class="section projects" id="projects">
-    <div class="container">
-      <span class="section__subtitle">Things I've built</span>
-      <h2 class="section__title">Projects</h2>
+  <section class="section projects" id="projects" aria-labelledby="projects-title">
+    <div class="container terminal-window">
+      <div class="terminal-window__bar" aria-hidden="true"><span class="terminal-window__dots">● ● ●</span> projects/</div>
+      <p class="section__subtitle window-command" aria-hidden="true"><span>›</span> ls ./projects</p>
+      <h2 class="section__title" id="projects-title">Projects</h2>
 
       <div class="project-filters" id="project-filters" role="group" aria-label="Filter projects" hidden>
         <button type="button" data-filter="all" aria-controls="project-grid" aria-pressed="true">All</button>
@@ -363,10 +368,11 @@
   </section>
 
   <!-- ===== CONTACT ===== -->
-  <section class="section contact" id="contact">
-    <div class="container">
-      <span class="section__subtitle">Let's talk</span>
-      <h2 class="section__title">Get In Touch</h2>
+  <section class="section contact" id="contact" aria-labelledby="contact-title">
+    <div class="container terminal-window">
+      <div class="terminal-window__bar" aria-hidden="true"><span class="terminal-window__dots">● ● ●</span> contact.txt</div>
+      <p class="section__subtitle window-command" aria-hidden="true"><span>›</span> cat contact.txt</p>
+      <h2 class="section__title" id="contact-title">Get In Touch</h2>
 
       <div class="contact__container grid">
         <div class="contact__info">
