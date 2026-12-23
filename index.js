@@ -72,22 +72,6 @@ revealEls.forEach((el) => {
   observer.observe(el);
 });
 
-/* ---------- Skill bars animate on scroll ---------- */
-const skillBars = document.querySelectorAll('.skills__bar');
-const barsObserver = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        const fill = entry.target.querySelector('.skills__bar-fill');
-        fill.style.width = entry.target.dataset.width + '%';
-        barsObserver.unobserve(entry.target);
-      }
-    });
-  },
-  { threshold: 0.4 }
-);
-skillBars.forEach((bar) => barsObserver.observe(bar));
-
 /* ---------- Contact form (Web3Forms) ---------- */
 const contactForm = document.getElementById('contact-form');
 const contactStatus = document.getElementById('contact-status');
