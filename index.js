@@ -241,3 +241,48 @@ terminalButtons.forEach((button) => button.addEventListener('click', () => runPo
 terminalPanel.hidden = false;
 finishTerminal();
 decodeHeadline();
+/* ---------- Pointer-reactive portrait and replayable scan ---------- */
+const portraitCard = document.querySelector('.profile-panel');
+const portraitBeam = portraitCard.querySelector('.portrait-beam');
+const portraitButton = portraitCard.querySelector('.portrait-scan-button');
+const portraitStatus = portraitCard.querySelector('.portrait-scan-status');
+const portraitPointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+const clampUnit = (value) => Math.max(0, Math.min(1, value));
+let portraitFrame;
+
+function resetPortrait() {
+  cancelAnimationFrame(portraitFrame);
+  portraitCard.classList.remove('is-tracking');
+  portraitCard.style.removeProperty('--portrait-rotation');
+}
+
+portraitCard.addEventListener('pointermove', (event) => {
+  if (event.pointerType === 'touch' || !portraitPointer.matches || reducedMotion.matches) return;
+  cancelAnimationFrame(portraitFrame);
+  portraitFrame = requestAnimationFrame(() => {
+    const rect = portraitCard.getBoundingClientRect();
+    const x = clampUnit((event.clientX - rect.left) / rect.width);
+    const y = clampUnit((event.clientY - rect.top) / rect.height);
+    const axisX = .5 - y;
+    const axisY = x - .5;
+    const angle = Math.min(18, Math.hypot(axisX, axisY) * 32);
+    portraitCard.style.setProperty('--portrait-rotation', angle > 0 ? `${axisX} ${axisY} 0 ${angle}deg` : '0deg');
+    portraitCard.style.setProperty('--light-x', `${x * 100}%`);
+    portraitCard.style.setProperty('--light-y', `${y * 100}%`);
+    portraitCard.classList.add('is-tracking');
+  });
+}, { passive: true });
+portraitCard.addEventListener('pointerleave', resetPortrait);
+portraitCard.addEventListener('pointercancel', resetPortrait);
+portraitPointer.addEventListener('change', resetPortrait);
+reducedMotion.addEventListener('change', resetPortrait);
+portraitButton.addEventListener('click', () => {
+  portraitCard.classList.add('is-scanned');
+  portraitStatus.textContent = reducedMotion.matches ? 'Portrait highlighted.' : 'Portrait scan replayed.';
+  if (reducedMotion.matches) return;
+  portraitBeam.classList.add('is-resetting');
+  void portraitBeam.offsetWidth; // Commit the reset so rapid taps restart the sweep.
+  portraitBeam.classList.remove('is-resetting');
+  portraitBeam.classList.add('is-replaying');
+});
+portraitButton.hidden = false;
